@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useStore } from '../store.jsx';
 import { CFG, U } from '../lib/rules.js';
+import { confetti } from '../fx.jsx';
 import { Icon } from '../icons.jsx';
 
 const vnd = U.vnd;
@@ -138,6 +139,7 @@ export function StudentRegisterForm({ data, initialClassId = '', initialCourseId
         branchId: selectedBranch?.id || data.branches[0]?.id || '',
         note: fd.get('note'),
       });
+      confetti();
       onDone?.();
       location.hash = '#/student';
     } catch (ex) {
@@ -227,8 +229,8 @@ export function StudentRegisterForm({ data, initialClassId = '', initialCourseId
 
       {err && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-bold text-rose-700">{err}</p>}
 
-      <button type="submit" className="abc-primary w-full !rounded-xl !py-3.5 text-sm shadow-lg shadow-blue-600/20">
-        <Icon name="graduation-cap" weight="fill" /> Hoàn tất đăng ký & Xem lớp, học phí ngay
+      <button type="submit" className="abc-primary coral w-full !rounded-xl !py-3.5 text-sm">
+        Hoàn tất đăng ký & Xem lớp, học phí ngay <Icon name="arrow-right" />
       </button>
       <p className="text-center text-xs text-slate-500">
         Sau khi đăng ký, hệ thống cấp ngay <b>Mã học viên</b> để bạn theo dõi lịch học, phòng học và chi tiết học phí.
@@ -264,14 +266,14 @@ export function QuickRegisterModal({ open, data, initialClassId = '', initialCou
           <Icon name="xmark" />
         </button>
         <div className="mb-5 pr-8">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-extrabold text-blue-700">
-            <Icon name="wand-magic-sparkles" weight="fill" /> Ghi danh trực tuyến · Giữ chỗ {CFG.holdDays} ngày
+          <span className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-[#faf8f4] px-3 py-1 text-xs font-bold text-[#111c38]">
+            <span className="abc-live-dot size-2 rounded-full bg-emerald-600" /> Ghi danh trực tuyến · Giữ chỗ miễn phí {CFG.holdDays} ngày
           </span>
-          <h3 id="quick-reg-title" className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900">
+          <h3 id="quick-reg-title" className="mt-2.5 text-2xl font-extrabold tracking-tight text-[#111c38]">
             Đăng ký học thử & Xem học phí
           </h3>
-          <p className="mt-1 text-sm text-slate-600">
-            Điền thông tin học viên và chọn lớp để xem ngay thời khóa biểu, phòng học và học phí chi tiết.
+          <p className="mt-1 text-sm text-stone-600">
+            Điền thông tin học viên và chọn lớp để nhận mã học viên, xem thời khóa biểu và học phí chi tiết.
           </p>
         </div>
 

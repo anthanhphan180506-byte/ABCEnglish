@@ -18,6 +18,29 @@ const readRaw = () => { try { return localStorage.getItem(KEY); } catch { return
 const storedRev = () => { try { const s = localStorage.getItem(KEY); return s === null ? 0 : JSON.parse(s).meta?.rev ?? 0; } catch { return null; } };
 const write = (db) => { try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch { return false; } };
 
+const DEFAULT_TEACHER_PROFILES = [
+  ['gv1', 'Nguyễn Hoàng Nam', 'Giao tiếp & Phản xạ', 'images/gv-1.jpg', 'ThS. TESOL Quốc tế', '8.0', 'Chuyên luyện phản xạ hội thoại & Idioms tự nhiên, giúp học viên mất gốc bật nói tự tin ngay tại lớp.'],
+  ['gv2', 'Trần Minh Phúc', 'Luyện thi IELTS', 'images/gv-2.jpg', 'CELTA · Cử nhân Sư phạm Anh', '8.5', 'Chuyên gia IELTS Speaking & Writing (8.5 Speaking), sửa chi tiết tư duy lập luận và từ vựng học thuật.'],
+  ['gv3', 'Phạm Đức Long', 'Ngữ pháp & Học thuật', 'images/gv-3.jpg', 'Cử nhân Sư phạm Tiếng Anh', '8.0', 'Hệ thống hóa cấu trúc ngữ pháp B1–B2 bằng sơ đồ trực quan, dễ hiểu, áp dụng viết và nói chuẩn xác.'],
+  ['gv4', 'Lê Gia Bảo', 'Cambridge & Giao tiếp', 'images/gv-4.jpg', 'Chứng chỉ Giảng dạy Cambridge', '8.0', 'Phong cách giảng dạy trẻ trung, thực chiến qua cụm động từ (Phrasal Verbs) và tình huống đời sống.'],
+];
+
+function syncTeacherProfiles(d) {
+  if (!d || d.meta?.teacherPhotosV1) return false;
+  let changed = false;
+  for (const [id, name, specialty, photo, degree, ielts, bio] of DEFAULT_TEACHER_PROFILES) {
+    const t = d.teachers?.find((x) => x.id === id);
+    if (t && !t.photo) {
+      Object.assign(t, { name, specialty, photo, degree, ielts, bio });
+      const u = d.users?.find((x) => x.teacherId === id);
+      if (u) u.name = name;
+      changed = true;
+    }
+  }
+  if (d.meta) d.meta.teacherPhotosV1 = true;
+  return changed;
+}
+
 /* Nạp dữ liệu: không bao giờ làm trắng trang và không tự xóa dữ liệu người dùng */
 function loadDb() {
   let notice = null;
@@ -28,12 +51,15 @@ function loadDb() {
     let d = null; try { d = JSON.parse(raw); } catch { /* dữ liệu hỏng */ }
     if (hasDbTables(d)) {
       R.migrate(d);
-      if (R.prepareDefaultBranchManagers(d)) {
+      const prepared = R.prepareDefaultBranchManagers(d);
+      const syncedTeachers = syncTeacherProfiles(d);
+      if (prepared || syncedTeachers) {
         const rev = d.meta.rev || 0;
         d.meta.rev = rev + 1;
         if (readRaw() !== raw || !write(d)) {
           d.meta.rev = rev;
-          delete d.meta.branchManagersPrepared;
+          if (prepared) delete d.meta.branchManagersPrepared;
+          if (syncedTeachers) delete d.meta.teacherPhotosV1;
         }
       }
       return { db: d, notice };
@@ -48,7 +74,7 @@ function loadDb() {
     console.error('Seed.build lỗi', e); d = Seed.minimal();
     notice = (notice ? notice + ' ' : '') + 'Không tạo được dữ liệu demo đầy đủ nên đã nạp dữ liệu nền (chưa có lớp).';
   }
-  R.migrate(d); R.prepareDefaultBranchManagers(d); d.meta.rev = 0;
+  R.migrate(d); R.prepareDefaultBranchManagers(d); syncTeacherProfiles(d); d.meta.rev = 0;
   if (raw !== null && readRaw() !== raw) return { error: 'Dữ liệu đã thay đổi trong lúc tạo bản lưu riêng. Hãy tải lại trang.' };
   if (!write(d) && raw !== null) return { error: 'Bản gốc đã được lưu riêng. Trình duyệt không ghi được dữ liệu demo. Hãy kiểm tra dung lượng rồi tải lại trang.' };
   return { db: d, notice };

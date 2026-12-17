@@ -63,7 +63,7 @@ export const SITE = {
   /* ---- Con số trên trang chủ ----
    * Số tính tự động từ phần mềm chỉ hiện khi đạt ngưỡng dưới đây (tránh hiện "0 lượt hoàn thành").
    * Đặt ngưỡng rất lớn (vd 1e9) để luôn ẩn một chỉ số. */
-  statsMin: { branches: 2, courses: 3, teachers: 5, students: 100, completions: 100 },
+  statsMin: { branches: 2, courses: 3, teachers: 4, students: 100, completions: 100 },
   extraStats: [
     { value: '98%', label: 'Học viên đạt mục tiêu đầu ra' },
   ],
