@@ -248,12 +248,86 @@ const TEACHER_DETAILS = {
   },
 };
 
-const COURSE_HIGHLIGHTS = {
-  0: ['Phản xạ nghe – nói tự nhiên qua hoạt động nhóm', 'Rèn phát âm chuẩn ngay từ giai đoạn vàng 6–11 tuổi', 'Sổ theo dõi điểm danh & nhận xét giáo viên cuối khóa'],
-  1: ['Chuẩn hóa bảng âm IPA & trọng âm câu', 'Thực hành hội thoại 12 chủ đề đời sống thực tế', '70% thời lượng trên lớp dành cho phản xạ nghe – nói'],
-  2: ['Mở rộng vốn từ giao tiếp công việc & du lịch', 'Tập phản xạ trực tiếp, bỏ thói quen dịch ngầm từ Việt sang Anh', 'Giáo viên sửa chi tiết ngữ điệu và cấu trúc câu trên lớp'],
-  3: ['Phát triển toàn diện 4 kỹ năng theo chuẩn CEFR B1', 'Viết luận ngắn, email công việc & thuyết trình theo chủ đề', 'Nền tảng học thuật vững chắc trước khi vào IELTS'],
-  4: ['Chiến thuật phân tích đề & phân bổ thời gian phòng thi', 'Chấm chữa chi tiết từng bài Writing & Speaking 1-1', 'Thi thử định kỳ đánh giá sự tiến bộ theo band điểm'],
+const COURSE_PROFILES = {
+  KID: {
+    audience: 'Trẻ em 6–11 tuổi',
+    badge: '',
+    outcome: 'Tự tin phát âm chuẩn & chinh phục 13–15 khiên Cambridge',
+    accentBar: 'from-amber-400 to-orange-500',
+    accentSoft: 'bg-amber-50 text-amber-900 border-amber-200/80',
+    teacherPhoto: 'images/gv-4.jpg',
+    bullets: [
+      'Học phản xạ nghe – nói tự nhiên qua dự án nhóm & kể chuyện',
+      'Rèn khẩu hình phát âm chuẩn ngay từ giai đoạn vàng 6–11 tuổi',
+      'Sổ theo dõi điểm danh, điểm BTVN & nhận xét chi tiết gửi phụ huynh',
+    ],
+  },
+  A1: {
+    audience: 'Người mất gốc · Bắt đầu lại',
+    badge: 'Phổ biến cho người mới',
+    outcome: 'Làm chủ 44 âm IPA & tự tin giao tiếp 12 chủ đề đời sống',
+    accentBar: 'from-emerald-500 to-teal-600',
+    accentSoft: 'bg-emerald-50 text-[#0f766e] border-emerald-200/80',
+    teacherPhoto: 'images/gv-1.jpg',
+    bullets: [
+      'Xóa rào cản sợ sai, chuẩn hóa toàn bộ bảng phiên âm IPA & trọng âm',
+      'Thực hành hội thoại 12 tình huống thực tế hằng ngày',
+      '70% thời lượng trên lớp dành cho bật nói phản xạ trực tiếp cùng thầy',
+    ],
+  },
+  A2: {
+    audience: 'Sinh viên & Người đi làm',
+    badge: '',
+    outcome: 'Phản xạ nghe – nói trôi chảy, bỏ hẳn thói quen dịch ngầm',
+    accentBar: 'from-sky-500 to-blue-600',
+    accentSoft: 'bg-sky-50 text-sky-900 border-sky-200/80',
+    teacherPhoto: 'images/gv-5.jpg',
+    bullets: [
+      'Mở rộng vốn từ vựng, cụm động từ & thành ngữ công sở – du lịch',
+      'Luyện phản xạ hỏi – đáp tức thì, xử lý hội thoại tự nhiên',
+      'Giảng viên chỉnh sửa trực tiếp ngữ điệu và cấu trúc câu trên lớp',
+    ],
+  },
+  B1: {
+    audience: 'Trung cấp · Chuẩn đầu ra ĐH',
+    badge: '',
+    outcome: 'Thành thạo 4 kỹ năng CEFR B1, thuyết trình & viết email công việc',
+    accentBar: 'from-indigo-500 to-blue-700',
+    accentSoft: 'bg-indigo-50 text-indigo-900 border-indigo-200/80',
+    teacherPhoto: 'images/gv-3.jpg',
+    bullets: [
+      'Phát triển đồng đều Nghe – Nói – Đọc – Viết theo khung tham chiếu B1',
+      'Thực hành viết email chuyên nghiệp, luận ngắn & thuyết trình nhóm',
+      'Xây nền tảng ngữ pháp học thuật vững chắc trước khi bước lên B2 / IELTS',
+    ],
+  },
+  B2: {
+    audience: 'Trung cao cấp · Học thuật',
+    badge: '',
+    outcome: 'Tranh biện tiếng Anh chuyên sâu & viết luận học thuật mạch lạc',
+    accentBar: 'from-violet-500 to-indigo-700',
+    accentSoft: 'bg-violet-50 text-violet-900 border-violet-200/80',
+    teacherPhoto: 'images/gv-3.jpg',
+    bullets: [
+      'Đọc hiểu tài liệu chuyên ngành, báo chí quốc tế & phân tích lập luận',
+      'Kỹ năng thảo luận phản biện, bảo vệ quan điểm bằng tiếng Anh',
+      'Nâng cấp cấu trúc câu phức & từ vựng C1 cho môi trường quốc tế',
+    ],
+  },
+  IELTS: {
+    audience: 'Luyện thi chứng chỉ quốc tế',
+    badge: 'Khóa mũi nhọn · Cam kết đầu ra',
+    flagship: true,
+    outcome: 'Bứt phá +1.5 đến 2.0 band điểm IELTS thực chiến sau lộ trình',
+    accentBar: 'from-[#e54d2e] to-amber-400',
+    accentSoft: 'bg-amber-400/15 text-amber-300 border-amber-300/30',
+    teacherPhoto: 'images/gv-2.jpg',
+    bullets: [
+      'Chiến thuật xử lý từng dạng bài Reading & Listening tối ưu thời gian',
+      'Chấm chữa 1-1 chi tiết từng bài Writing Task 1–2 & luyện Speaking 3 Parts',
+      'Thi thử định kỳ trên bộ đề sát thực tế, theo dõi sát sao mức tăng band',
+    ],
+  },
 };
 
 function courseCategory(c) {
@@ -798,15 +872,15 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
         </div>
       )}
 
-      {/* CHƯƠNG TRÌNH ĐÀO TẠO */}
+      {/* CHƯƠNG TRÌNH ĐÀO TẠO — LỘ TRÌNH TRỰC QUAN & THẺ KHÓA HỌC PHÂN TẦNG SINH ĐỘNG */}
       <section id="khoa-hoc" className="abc-section abc-soft">
         <div className="abc-wrap">
-          <div className="mb-9 flex flex-wrap items-end justify-between gap-6">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
             <SectionTitle
               eyebrow="Chương trình đào tạo"
               title="Lộ trình học tập rõ ràng,"
               accent="học phí niêm yết công khai."
-              desc="Mỗi khóa học kéo dài 24 buổi với giáo trình chuẩn hóa và bài kiểm tra đánh giá cuối kỳ."
+              desc="Mỗi khóa học gồm 24 buổi tiêu chuẩn, cá nhân hóa theo trình độ đầu vào và gắn liền với mục tiêu đầu ra cụ thể."
             />
             <div className="mb-10 flex flex-wrap gap-2">
               {[
@@ -831,69 +905,163 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
             </div>
           </div>
 
+          {/* Sơ đồ lộ trình nối cấp trực quan */}
+          <Reveal className="mb-8 hidden lg:block">
+            <div className="grid grid-cols-6 gap-2 rounded-2xl border border-stone-200/90 bg-white p-2.5 shadow-2xs">
+              {data.courses.slice(0, 6).map((c, idx) => {
+                const active = courseTab === 'all' || courseCategory(c) === courseTab;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => openReg({ courseId: c.id, course: c.name, need: 'trial' })}
+                    className={`group flex cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-left transition ${
+                      idx === 5
+                        ? 'bg-[#111c38] text-white'
+                        : active
+                          ? 'bg-[#faf8f4] text-[#111c38] hover:bg-stone-200/70'
+                          : 'opacity-45 hover:opacity-80'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <span className={`block text-[10px] font-extrabold uppercase tracking-wider ${idx === 5 ? 'text-amber-300' : 'text-[#e54d2e]'}`}>
+                        Bước 0{idx + 1} · {c.code}
+                      </span>
+                      <b className="mt-0.5 block truncate text-xs font-extrabold">{c.name.split('–')[0].trim()}</b>
+                    </div>
+                    {idx < 5 && <Ic name="chevron-right" className="shrink-0 text-stone-400 transition-transform group-hover:translate-x-0.5" />}
+                  </button>
+                );
+              })}
+            </div>
+          </Reveal>
+
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredCourses.map((c, i) => {
+              const codeKey = String(c.code || '').toUpperCase();
+              const profile = COURSE_PROFILES[codeKey] || COURSE_PROFILES.A1;
+              const dark = !!profile.flagship;
               const openOfCourse = open.filter((cl) => cl.courseId === c.id && cl.seats > 0);
               const perSession = Math.round((c.fee || 0) / (c.sessions || 24));
-              const bullets = COURSE_HIGHLIGHTS[c.level] || COURSE_HIGHLIGHTS[1];
+              const leadTeacher = featuredTeachers.find((t) => t.photo === profile.teacherPhoto) || featuredTeachers[i % Math.max(1, featuredTeachers.length)];
+
               return (
                 <Reveal key={c.id} delay={(i % 3) * 75} className="h-full">
-                  <article className="abc-card abc-hover abc-spot flex h-full flex-col p-7">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="abc-serif text-2xl text-stone-400">
-                        {String(i + 1).padStart(2, '0')}.
-                      </span>
-                      {openOfCourse.length > 0 ? (
-                        <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-extrabold text-[#0f766e]">
-                          ● Đang mở {openOfCourse.length} lớp
-                        </span>
-                      ) : (
-                        <span className="rounded-full bg-stone-100 px-3 py-1 text-[11px] font-bold text-stone-600">
-                          Sắp mở đợt mới
-                        </span>
-                      )}
-                    </div>
+                  <article
+                    className={`abc-hover relative flex h-full flex-col overflow-hidden rounded-[1.55rem] transition ${
+                      dark
+                        ? 'border border-[#26396b] bg-gradient-to-br from-[#111c38] via-[#17264c] to-[#0f1830] text-white shadow-2xl'
+                        : 'abc-card abc-spot bg-white text-[#111c38]'
+                    }`}
+                  >
+                    {/* Dải màu định danh từng cấp độ */}
+                    <div className={`h-1.5 w-full bg-gradient-to-r ${profile.accentBar}`} />
 
-                    <p className="mt-4 text-xs font-extrabold uppercase tracking-widest text-[#e54d2e]">
-                      Mã {c.code} · {c.sessions} buổi
-                    </p>
-                    <h3 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#111c38]">{c.name}</h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-stone-600">{c.desc}</p>
-
-                    <ul className="mt-5 flex-1 space-y-2.5 border-t border-stone-100 pt-4 text-xs font-medium text-stone-600">
-                      {bullets.map((b) => (
-                        <li key={b} className="flex items-start gap-2">
-                          <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#e54d2e]" />
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-6 border-t border-stone-100 pt-5">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <div>
-                          <span className="block text-[11px] font-bold uppercase text-stone-400">Học phí trọn khóa</span>
-                          <b className="text-xl font-extrabold text-[#111c38]">{vnd(c.fee)}</b>
-                        </div>
-                        <span className="text-xs font-semibold text-stone-500">
-                          ~{vnd(perSession)} / buổi
+                    <div className="flex flex-1 flex-col p-6 sm:p-7">
+                      {/* Hàng huy hiệu trên cùng */}
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span
+                          className={`rounded-lg px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider ${
+                            dark ? 'bg-white/12 text-amber-300' : 'bg-stone-100 text-[#111c38]'
+                          }`}
+                        >
+                          {c.code} · {c.sessions} buổi
                         </span>
+
+                        {profile.badge ? (
+                          <span
+                            className={`rounded-full px-3 py-1 text-[11px] font-extrabold ${
+                              dark ? 'bg-[#e54d2e] text-white shadow-sm' : 'bg-[#fff1ed] text-[#e54d2e] border border-[#f8cdc1]'
+                            }`}
+                          >
+                            ★ {profile.badge}
+                          </span>
+                        ) : openOfCourse.length > 0 ? (
+                          <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-extrabold text-[#0f766e]">
+                            ● Đang mở {openOfCourse.length} lớp
+                          </span>
+                        ) : (
+                          <span className="rounded-full bg-stone-100 px-3 py-1 text-[11px] font-bold text-stone-500">
+                            Nhận giữ chỗ đợt mới
+                          </span>
+                        )}
                       </div>
-                      <div className="mt-4 grid grid-cols-2 gap-2.5">
-                        <button
-                          type="button"
-                          onClick={() => openReg({ courseId: c.id, classId: openOfCourse[0]?.id || '', course: c.name, need: 'trial' })}
-                          className="abc-primary coral !px-3 !py-2.5 !text-xs"
-                        >
-                          Đăng ký thử
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => consult({ course: c.name })}
-                          className="abc-secondary !px-3 !py-2.5 !text-xs"
-                        >
-                          Nhận tư vấn
-                        </button>
+
+                      <p className={`mt-4 text-xs font-bold ${dark ? 'text-stone-300' : 'text-stone-500'}`}>
+                        Đối tượng: <b className={dark ? 'text-white' : 'text-[#111c38]'}>{profile.audience}</b>
+                      </p>
+                      <h3 className={`mt-1 text-2xl font-extrabold tracking-tight ${dark ? 'text-white' : 'text-[#111c38]'}`}>
+                        {c.name}
+                      </h3>
+                      <p className={`mt-2 text-sm leading-relaxed ${dark ? 'text-stone-300' : 'text-stone-600'}`}>
+                        {c.desc}
+                      </p>
+
+                      {/* Hộp Mục tiêu đầu ra nổi bật */}
+                      <div className={`mt-4 rounded-xl border px-3.5 py-2.5 text-xs leading-snug ${profile.accentSoft}`}>
+                        <span className="font-extrabold uppercase tracking-wider">Đầu ra: </span>
+                        <span className="font-semibold">{profile.outcome}</span>
+                      </div>
+
+                      {/* Danh sách quyền lợi riêng của từng khóa */}
+                      <ul className={`mt-4 flex-1 space-y-2.5 border-t pt-4 text-xs font-medium ${dark ? 'border-white/12 text-stone-200' : 'border-stone-100 text-stone-600'}`}>
+                        {profile.bullets.map((b) => (
+                          <li key={b} className="flex items-start gap-2">
+                            <Ic name="circle-check" weight="fill" className={`mt-0.5 shrink-0 ${dark ? 'text-amber-300' : 'text-[#0f766e]'}`} />
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      {/* Giảng viên phụ trách chuyên môn */}
+                      {leadTeacher && (
+                        <div className={`mt-5 flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs ${dark ? 'bg-white/8' : 'bg-[#faf8f4]'}`}>
+                          {leadTeacher.photo && (
+                            <img src={leadTeacher.photo} alt={leadTeacher.name} className="size-8 shrink-0 rounded-full object-cover object-top" />
+                          )}
+                          <div className="min-w-0">
+                            <span className={`block truncate font-bold ${dark ? 'text-white' : 'text-[#111c38]'}`}>
+                              Phụ trách: Thầy {leadTeacher.name}
+                            </span>
+                            <span className={`block truncate text-[11px] ${dark ? 'text-stone-300' : 'text-stone-500'}`}>
+                              {leadTeacher.degree || leadTeacher.specialty}
+                            </span>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Chân thẻ: Học phí & Nút hành động */}
+                      <div className={`mt-5 border-t pt-4 ${dark ? 'border-white/12' : 'border-stone-100'}`}>
+                        <div className="flex items-baseline justify-between gap-2">
+                          <div>
+                            <span className={`block text-[10px] font-bold uppercase tracking-wider ${dark ? 'text-stone-400' : 'text-stone-400'}`}>
+                              Học phí trọn khóa
+                            </span>
+                            <b className={`abc-num text-2xl font-extrabold ${dark ? 'text-amber-300' : 'text-[#111c38]'}`}>
+                              {vnd(c.fee)}
+                            </b>
+                          </div>
+                          <span className={`rounded-lg px-2.5 py-1 text-[11px] font-bold ${dark ? 'bg-white/10 text-stone-200' : 'bg-stone-100 text-stone-600'}`}>
+                            ~{vnd(perSession)} / buổi
+                          </span>
+                        </div>
+
+                        <div className="mt-4 grid grid-cols-2 gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() => openReg({ courseId: c.id, classId: openOfCourse[0]?.id || '', course: c.name, need: 'trial' })}
+                            className="abc-primary coral !px-3 !py-2.5 !text-xs"
+                          >
+                            Đăng ký thử
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => consult({ course: c.name })}
+                            className={`abc-secondary !px-3 !py-2.5 !text-xs ${dark ? '!border-white/25 !bg-white/10 !text-white hover:!bg-white hover:!text-[#111c38]' : ''}`}
+                          >
+                            Nhận tư vấn
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </article>
@@ -904,7 +1072,7 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
         </div>
       </section>
 
-      {/* LỊCH KHAI GIẢNG & HỌC PHÍ TRỰC TUYẾN */}
+      {/* LỊCH KHAI GIẢNG & VÉ GIỮ CHỖ TRỰC TUYẾN */}
       <section id="lop-mo" className="abc-section">
         <div className="abc-wrap">
           <div className="mb-9 flex flex-wrap items-end justify-between gap-6">
@@ -912,7 +1080,7 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
               eyebrow="Lịch khai giảng"
               title="Chọn lớp đang mở &"
               accent="giữ chỗ trực tuyến."
-              desc={`Giữ chỗ miễn phí ${CFG.holdDays} ngày ngay trên hệ thống. Sau khi đăng ký, học viên xem được ngay phòng học, lịch 24 buổi và chi tiết học phí.`}
+              desc={`Giữ chỗ miễn phí ${CFG.holdDays} ngày ngay trên hệ thống. Sau khi đăng ký, học viên nhận mã HV và xem được ngay phòng học, lịch 24 buổi cùng chi tiết học phí.`}
             />
             {data.branches.length > 1 && (
               <div className="mb-10 flex flex-wrap gap-1.5">
@@ -942,7 +1110,7 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
           </div>
 
           {filteredOpen.length > 0 ? (
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filteredOpen.map((c, i) => {
                 const course = find(data.courses, c.courseId);
                 const branch = find(data.branches, c.branchId);
@@ -954,14 +1122,15 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
 
                 return (
                   <Reveal key={c.id} delay={(i % 3) * 80} className="h-full">
-                    <article className="abc-card abc-hover abc-spot flex h-full flex-col justify-between border-l-4 border-l-[#111c38] p-6">
-                      <div>
+                    <article className="abc-card abc-hover abc-spot flex h-full flex-col justify-between overflow-hidden p-0">
+                      {/* Đầu vé lớp học */}
+                      <div className="border-b border-stone-100 bg-[#fcfbf9] px-6 py-4">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="rounded-md bg-stone-100 px-2.5 py-1 text-xs font-extrabold tracking-tight text-[#111c38]">
+                          <span className="rounded-lg bg-[#111c38] px-2.5 py-1 text-xs font-extrabold tracking-tight text-white">
                             {c.code}
                           </span>
                           <span
-                            className={`rounded-full px-3 py-0.5 text-xs font-extrabold ${
+                            className={`rounded-full px-3 py-1 text-xs font-extrabold ${
                               c.seats === 0
                                 ? 'bg-rose-50 text-rose-700'
                                 : c.seats <= 5
@@ -969,22 +1138,24 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
                                   : 'bg-emerald-50 text-[#0f766e]'
                             }`}
                           >
-                            {c.seats === 0 ? 'Hết chỗ' : `Còn ${c.seats}/${cap} chỗ`}
+                            {c.seats === 0 ? 'Hết chỗ' : `● Còn ${c.seats}/${cap} chỗ`}
                           </span>
                         </div>
+                        <h3 className="mt-3 text-xl font-extrabold text-[#111c38]">{course.name}</h3>
+                      </div>
 
-                        <h3 className="mt-3.5 text-xl font-extrabold text-[#111c38]">{course.name}</h3>
-
-                        <div className="mt-3.5 space-y-2 text-xs text-stone-600">
-                          <p className="flex items-center gap-2">
+                      {/* Thân vé: Lịch học, Cơ sở & Ảnh thầy đứng lớp */}
+                      <div className="flex-1 px-6 py-5">
+                        <div className="space-y-2.5 text-xs text-stone-600">
+                          <p className="flex items-center gap-2.5">
                             <Ic name="location-dot" weight="fill" className="text-[#e54d2e]" />
                             <b className="text-stone-800">{branch.name}</b>
                           </p>
-                          <p className="flex items-center gap-2">
+                          <p className="flex items-center gap-2.5">
                             <Ic name="calendar-days" weight="fill" className="text-[#111c38]" />
                             <b className="text-stone-800">{c.schedule}</b>
                           </p>
-                          <p className="flex items-center gap-2">
+                          <p className="flex items-center gap-2.5">
                             <Ic name="clock" weight="fill" className="text-[#111c38]" />
                             <span>
                               {c.startDate && c.startDate >= today ? (
@@ -995,26 +1166,41 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
                               · {course.sessions} buổi
                             </span>
                           </p>
-                          {teacher.name && (
-                            <p className="flex items-center gap-2">
-                              <Ic name="chalkboard-user" weight="fill" className="text-[#111c38]" />
-                              <span>Giảng viên: <b className="text-stone-800">Thầy {teacher.name}</b></span>
-                            </p>
-                          )}
                         </div>
 
+                        {teacher.name && (
+                          <div className="mt-4 flex items-center gap-2.5 rounded-xl border border-stone-200/70 bg-[#faf8f4] p-2.5">
+                            {teacher.photo ? (
+                              <img src={teacher.photo} alt={teacher.name} className="size-9 shrink-0 rounded-full object-cover object-top" />
+                            ) : (
+                              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#111c38] text-xs font-bold text-white">
+                                {teacher.name.split(' ').at(-1)?.[0]}
+                              </span>
+                            )}
+                            <div className="min-w-0 text-xs">
+                              <span className="block text-[10px] font-bold uppercase text-stone-400">Giảng viên đứng lớp</span>
+                              <b className="block truncate text-[#111c38]">Thầy {teacher.name}</b>
+                            </div>
+                          </div>
+                        )}
+
                         <div className="mt-4">
-                          <div className="h-1.5 overflow-hidden rounded-full bg-stone-100">
-                            <div className="h-full rounded-full bg-[#111c38] transition-all duration-500" style={{ width: `${Math.max(12, fillPct)}%` }} />
+                          <div className="mb-1 flex justify-between text-[11px] font-bold text-stone-500">
+                            <span>Đã đăng ký {filled}/{cap} học viên</span>
+                            <span className="text-[#0f766e]">Giữ chỗ 0đ ({CFG.holdDays} ngày)</span>
+                          </div>
+                          <div className="h-2 overflow-hidden rounded-full bg-stone-100">
+                            <div className="h-full rounded-full bg-gradient-to-r from-[#111c38] to-[#e54d2e] transition-all duration-500" style={{ width: `${Math.max(14, fillPct)}%` }} />
                           </div>
                         </div>
                       </div>
 
-                      <div className="mt-5 border-t border-stone-100 pt-4">
+                      {/* Chân vé (đường cắt vé nét đứt) */}
+                      <div className="border-t-2 border-dashed border-stone-200 bg-[#fcfbf9] px-6 py-4">
                         <div className="flex items-baseline justify-between">
                           <div>
-                            <span className="text-[11px] font-bold uppercase text-stone-400">Học phí khóa học</span>
-                            <b className="block text-xl font-extrabold text-[#111c38]">{vnd(course.fee)}</b>
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400">Học phí trọn khóa</span>
+                            <b className="abc-num block text-xl font-extrabold text-[#111c38]">{vnd(course.fee)}</b>
                           </div>
                           <span className="text-right text-[11px] text-stone-500">
                             Xác nhận chỗ ({CFG.minPaidPct * 100}%)<br />
@@ -1026,7 +1212,7 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
                           type="button"
                           disabled={!c.seats}
                           onClick={() => openReg({ classId: c.id, courseId: course.id, course: course.name, branch: branch.name, classCode: c.code })}
-                          className="group abc-primary mt-4 w-full !py-3 text-xs disabled:opacity-50"
+                          className="group abc-primary coral mt-3.5 w-full !py-3 text-xs disabled:opacity-50"
                         >
                           {c.seats ? (
                             <>
