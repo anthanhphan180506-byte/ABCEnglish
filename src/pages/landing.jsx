@@ -41,7 +41,7 @@ const SectionTitle = ({ eyebrow, title, accent, desc, light }) => (
     {eyebrow && <p className={`abc-eyebrow ${light ? '!text-amber-400' : ''}`}>{eyebrow}</p>}
     <h2 className={`abc-heading ${light ? '!text-white' : ''}`}>
       {title}
-      {accent && <> <span className={`abc-serif font-normal ${light ? 'text-amber-300' : 'text-[#e54d2e]'}`}>{accent}</span></>}
+      {accent && <> <span className={`abc-serif ${light ? 'text-amber-300' : 'text-[#e54d2e]'}`}>{accent}</span></>}
     </h2>
     {desc && <p className={`mt-3.5 text-[15.5px] leading-relaxed ${light ? 'text-stone-300' : 'text-stone-600'}`}>{desc}</p>}
   </Reveal>
@@ -435,7 +435,7 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
               <h1 className="abc-hero-title mt-6">
                 Học tiếng Anh để{' '}
                 <span className="relative inline-block">
-                  <span className="abc-serif font-normal text-[#e54d2e]">nói được,</span>
+                  <span className="abc-serif text-[#e54d2e]">nói được,</span>
                   <svg aria-hidden="true" viewBox="0 0 220 14" className="absolute -bottom-1.5 left-0 w-full text-[#e54d2e]/70">
                     <path d="M3 10.5C58 3.5 154 2.5 217 9.5" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" />
                   </svg>
@@ -1057,7 +1057,7 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
           <Reveal>
             <p className="abc-eyebrow !text-amber-400">Cách chúng tôi dạy học</p>
             <h2 className="abc-heading !text-white">
-              Thực chất trong từng giờ học, <span className="abc-serif font-normal text-amber-300">rõ ràng</span> trong từng khoản phí.
+              Thực chất trong từng giờ học, <span className="abc-serif text-amber-300">rõ ràng</span> trong từng khoản phí.
             </h2>
             <p className="mt-4 max-w-md leading-relaxed text-stone-300">
               Tại ABC English, học viên không phải đoán xem mình đang ở đâu. Từ kết quả kiểm tra đầu vào, lịch điểm danh từng buổi cho tới biên lai học phí đều được cập nhật minh bạch.
@@ -1333,7 +1333,7 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
             <Reveal>
               <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-amber-300">Kiểm tra đầu vào 0đ</p>
               <h2 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl">
-                Chưa chắc mình thuộc trình độ nào? <span className="abc-serif font-normal text-amber-300">Hãy để thầy cô kiểm tra giúp bạn.</span>
+                Chưa chắc mình thuộc trình độ nào? <span className="abc-serif text-amber-300">Hãy để các thầy kiểm tra giúp bạn.</span>
               </h2>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-stone-300 sm:text-base">
                 Buổi đánh giá năng lực 4 kỹ năng hoàn toàn miễn phí. Bạn biết ngay mức hiện tại, lộ trình cần học bao nhiêu buổi và tổng chi phí trước khi quyết định.

@@ -23,11 +23,11 @@ const DEFAULT_TEACHER_PROFILES = [
   ['gv2', 'Trần Minh Phúc', 'Luyện thi IELTS', 'images/gv-2.jpg', 'CELTA · Cử nhân Sư phạm Anh', '8.5', 'Chuyên gia IELTS Speaking & Writing (8.5 Speaking), sửa chi tiết tư duy lập luận và từ vựng học thuật.'],
   ['gv3', 'Phạm Minh Gia Anh', 'Ngữ pháp & Học thuật', 'images/gv-3.jpg', 'Cử nhân Sư phạm Tiếng Anh', '8.0', 'Hệ thống hóa cấu trúc ngữ pháp B1–B2 bằng sơ đồ trực quan, dễ hiểu, áp dụng viết và nói chuẩn xác.'],
   ['gv4', 'Đồng Hữu Minh Tiến', 'Cambridge & Giao tiếp', 'images/gv-4.jpg', 'Chứng chỉ Giảng dạy Cambridge', '8.0', 'Phong cách giảng dạy trẻ trung, thực chiến qua cụm động từ (Phrasal Verbs) và tình huống đời sống.'],
-  ['gv5', 'Đặng Quốc Khánh', 'Từ vựng & Giao tiếp ứng dụng', 'images/gv-5.jpg', 'ThS. Phương pháp Giảng dạy TESOL', '8.0', 'Mở rộng vốn từ vựng & thành ngữ thực tế (Useful Idioms & Phrases), giúp học viên bắt chuyện tự tin và nói trôi chảy.'],
+  ['gv5', 'Nguyễn Trung Tâm', 'Từ vựng & Giao tiếp ứng dụng', 'images/gv-5.jpg', 'ThS. Phương pháp Giảng dạy TESOL', '8.0', 'Mở rộng vốn từ vựng & thành ngữ thực tế (Useful Idioms & Phrases), giúp học viên bắt chuyện tự tin và nói trôi chảy.'],
 ];
 
 function syncTeacherProfiles(d) {
-  if (!d || d.meta?.teacherPhotosV3) return false;
+  if (!d || d.meta?.teacherPhotosV4) return false;
   let changed = false;
   for (const [id, name, specialty, photo, degree, ielts, bio] of DEFAULT_TEACHER_PROFILES) {
     const t = d.teachers?.find((x) => x.id === id);
@@ -38,7 +38,7 @@ function syncTeacherProfiles(d) {
       changed = true;
     }
   }
-  if (d.meta) d.meta.teacherPhotosV3 = true;
+  if (d.meta) d.meta.teacherPhotosV4 = true;
   return changed;
 }
 
@@ -60,7 +60,7 @@ function loadDb() {
         if (readRaw() !== raw || !write(d)) {
           d.meta.rev = rev;
           if (prepared) delete d.meta.branchManagersPrepared;
-          if (syncedTeachers) delete d.meta.teacherPhotosV3;
+          if (syncedTeachers) delete d.meta.teacherPhotosV4;
         }
       }
       return { db: d, notice };

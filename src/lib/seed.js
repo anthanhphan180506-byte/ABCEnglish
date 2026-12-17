@@ -33,7 +33,7 @@ const Seed = {
       ['Trần Minh Phúc', 'Luyện thi IELTS', 'images/gv-2.jpg', 'CELTA · Cử nhân Sư phạm Anh', '8.5', 'Chuyên gia IELTS Speaking & Writing (8.5 Speaking), sửa chi tiết tư duy lập luận và từ vựng học thuật.'],
       ['Phạm Minh Gia Anh', 'Ngữ pháp & Học thuật', 'images/gv-3.jpg', 'Cử nhân Sư phạm Tiếng Anh', '8.0', 'Hệ thống hóa cấu trúc ngữ pháp B1–B2 bằng sơ đồ trực quan, dễ hiểu, áp dụng viết và nói chuẩn xác.'],
       ['Đồng Hữu Minh Tiến', 'Cambridge & Giao tiếp', 'images/gv-4.jpg', 'Chứng chỉ Giảng dạy Cambridge', '8.0', 'Phong cách giảng dạy trẻ trung, thực chiến qua cụm động từ (Phrasal Verbs) và tình huống đời sống.'],
-      ['Đặng Quốc Khánh', 'Từ vựng & Giao tiếp ứng dụng', 'images/gv-5.jpg', 'ThS. Phương pháp Giảng dạy TESOL', '8.0', 'Mở rộng vốn từ vựng & thành ngữ thực tế (Useful Idioms & Phrases), giúp học viên bắt chuyện tự tin và nói trôi chảy.'],
+      ['Nguyễn Trung Tâm', 'Từ vựng & Giao tiếp ứng dụng', 'images/gv-5.jpg', 'ThS. Phương pháp Giảng dạy TESOL', '8.0', 'Mở rộng vốn từ vựng & thành ngữ thực tế (Useful Idioms & Phrases), giúp học viên bắt chuyện tự tin và nói trôi chảy.'],
       ['Vũ Thanh Tùng', 'Giao tiếp', '', 'Cử nhân Ngôn ngữ Anh', '7.5', 'Đồng hành thực hành giao tiếp tiếng Anh công sở.'],
     ].map(([name, specialty, photo, degree, ielts, bio], i) => ({
       id: 'gv' + (i + 1), code: 'GV' + String(i + 1).padStart(3, '0'), name, phone: '09010000' + (i + 1) + '0', email: `gv${i + 1}@abc.edu.vn`, specialty,
