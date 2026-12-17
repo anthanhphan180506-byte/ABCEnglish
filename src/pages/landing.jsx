@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { Reveal, CountUp, Tilt, Marquee, ScrollProgress, BackToTop, useScrolled, useSpotlight, confetti } from '../fx.jsx';
 import { CFG, U } from '../lib/rules.js';
 import { NEEDS } from '../lib/site-data.js';
-import { sendLead, leadEndpoint, rateLimited } from '../lib/lead.js';
+import { sendLead, rateLimited } from '../lib/lead.js';
 import { SITE, telHref, zaloHref, mapHref, mapEmbed } from '../site.config.js';
 import { Icon } from '../icons.jsx';
 
@@ -26,18 +26,18 @@ const Logo = ({ light }) => (
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }}
-    className="flex items-center gap-2.5 no-underline"
+    className="flex shrink-0 items-center gap-2.5 whitespace-nowrap no-underline"
   >
     <span className="abc-logo">A</span>
     <span className="leading-tight">
-      <b className={`block text-[1.15rem] font-extrabold tracking-tight ${light ? 'text-white' : 'text-[#111c38]'}`}>ABC English</b>
+      <b className={`block text-[1.12rem] font-extrabold tracking-tight ${light ? 'text-white' : 'text-[#111c38]'}`}>ABC English</b>
       <small className={`block text-[10px] font-bold uppercase tracking-[0.16em] ${light ? 'text-stone-300' : 'text-[#e54d2e]'}`}>Hà Nội</small>
     </span>
   </a>
 );
 
 const SectionTitle = ({ eyebrow, title, accent, desc, light }) => (
-  <Reveal className="mb-11 max-w-2xl">
+  <Reveal className="mb-10 max-w-2xl">
     {eyebrow && <p className={`abc-eyebrow ${light ? '!text-amber-400' : ''}`}>{eyebrow}</p>}
     <h2 className={`abc-heading ${light ? '!text-white' : ''}`}>
       {title}
@@ -46,8 +46,6 @@ const SectionTitle = ({ eyebrow, title, accent, desc, light }) => (
     {desc && <p className={`mt-3.5 text-[15.5px] leading-relaxed ${light ? 'text-stone-300' : 'text-stone-600'}`}>{desc}</p>}
   </Reveal>
 );
-
-const Img = ({ src, alt, className = '' }) => <img src={src} alt={alt} loading="lazy" decoding="async" className={`object-cover ${className}`} />;
 
 export function useContact(data) {
   const hotline = SITE.hotline || data.branches[0]?.phone || '';
@@ -217,11 +215,31 @@ function useJsonLd(data, contact) {
   }, [JSON.stringify(data.branches), contact.hotline]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
-const TEACHER_TOPICS = {
-  'images/gv-1.jpg': 'Idioms & Daily Speaking',
-  'images/gv-2.jpg': 'IELTS Speaking & Writing',
-  'images/gv-3.jpg': 'Grammar & Conditional Structures',
-  'images/gv-4.jpg': 'Cambridge & Essential Phrasal Verbs',
+const TEACHER_DETAILS = {
+  'images/gv-1.jpg': {
+    topic: 'Idioms & Speaking Skills · Daily Conversation',
+    exp: '6+ năm giảng dạy',
+    tags: ['Phản xạ hội thoại', 'Chuẩn hóa phát âm IPA', 'Lớp A1 – A2 thực chiến'],
+    extraBio: 'Trực tiếp hướng dẫn học viên mất gốc vượt qua tâm lý ngại nói, ứng dụng thành ngữ (Idioms) và mẫu câu giao tiếp đời sống tự nhiên ngay trên lớp.',
+  },
+  'images/gv-2.jpg': {
+    topic: 'IELTS Speaking & Writing · Expressing Opinions',
+    exp: '7+ năm luyện thi IELTS',
+    tags: ['IELTS Speaking 8.5', 'Chấm Writing chi tiết 1:1', 'Tư duy phản biện'],
+    extraBio: 'Xây dựng khung lập luận chặt chẽ cho IELTS Speaking Part 2–3 và Writing Task 2; chấm chữa tỉ mỉ từng bài viết để học viên tăng 1.0–1.5 band điểm.',
+  },
+  'images/gv-3.jpg': {
+    topic: 'Academic Grammar · Conditional Sentences',
+    exp: '6+ năm sư phạm',
+    tags: ['Ngữ pháp hệ thống B1–B2', 'Đọc hiểu học thuật', 'Nền tảng vững chắc'],
+    extraBio: 'Biến các chủ điểm ngữ pháp phức tạp thành sơ đồ logic ngắn gọn, giúp học viên viết câu chuẩn xác và nắm chắc nền tảng trước khi bước vào kỳ thi quốc tế.',
+  },
+  'images/gv-4.jpg': {
+    topic: 'Cambridge Practice · Essential Phrasal Verbs',
+    exp: '5+ năm giảng dạy',
+    tags: ['Cụm động từ ứng dụng', 'Cambridge & Thiếu niên', 'Tương tác năng động'],
+    extraBio: 'Kết hợp giáo trình chuẩn Cambridge với các hoạt động thực hành sinh động, giúp học sinh – sinh viên ghi nhớ từ vựng sâu và phản xạ linh hoạt.',
+  },
 };
 
 const COURSE_HIGHLIGHTS = {
@@ -245,8 +263,9 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
   const [mapBranch, setMapBranch] = useState('');
   const [courseTab, setCourseTab] = useState('all');
   const [classBranchFilter, setClassBranchFilter] = useState('');
-  const [activeSlide, setActiveSlide] = useState(1); // mặc định mở ảnh thầy Minh Phúc IELTS rất sáng & trực diện
+  const [activeSlide, setActiveSlide] = useState(1);
   const [pauseSlide, setPauseSlide] = useState(false);
+  const [zoomTeacher, setZoomTeacher] = useState(null);
 
   const scrolled = useScrolled(12);
   useSpotlight();
@@ -254,7 +273,6 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
   useJsonLd(data, contact);
 
   const open = data.classes;
-  // Ưu tiên hiển thị đúng 4 giảng viên có ảnh lớp học thật của trung tâm
   const featuredTeachers = data.teachers.some((t) => t.photo)
     ? data.teachers.filter((t) => t.photo)
     : data.teachers;
@@ -263,26 +281,34 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
     if (featuredTeachers.length <= 1 || pauseSlide) return undefined;
     const timer = setInterval(() => {
       setActiveSlide((i) => (i + 1) % featuredTeachers.length);
-    }, 4600);
+    }, 4800);
     return () => clearInterval(timer);
   }, [featuredTeachers.length, pauseSlide]);
 
+  useEffect(() => {
+    if (!zoomTeacher) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setZoomTeacher(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [zoomTeacher]);
+
   const st = data.stats || {};
+  const today = U.today();
   const consult = (o = {}) => { setSelection((s) => ({ key: s.key + 1, ...o })); scrollTo('tu-van'); };
   const openReg = (o = {}) => { if (onRegister) onRegister(o); else consult(o); };
   const jump = (id) => (e) => { e.preventDefault(); setMenu(false); scrollTo(id); };
 
   const hasProof = SITE.testimonials.length > 0;
+  // Menu tinh gọn 5 mục 1 dòng duy nhất, không bao giờ bị ép rớt chữ xuống dòng
   const nav = [
-    ['giang-vien', 'Giảng viên'],
-    ['khoa-hoc', 'Chương trình học'],
-    ['lop-mo', 'Lịch khai giảng & Học phí'],
-    ['phuong-phap', 'Phương pháp'],
-    ...(SITE.results.length ? [['ket-qua', 'Kết quả']] : []),
+    ['giang-vien', 'Giáo viên'],
+    ['khoa-hoc', 'Khóa học'],
+    ['lop-mo', 'Lịch khai giảng'],
+    ...(SITE.results.length || hasProof ? [['ket-qua', 'Kết quả']] : []),
     ['chi-nhanh', 'Cơ sở'],
   ];
 
-  const teacherCount = featuredTeachers.length || st.teachers || 0;
+  const teacherCount = featuredTeachers.length || st.teachers || 4;
   const stats = [
     { text: '98%', label: 'Học viên đạt chuẩn đầu ra cam kết' },
     { n: teacherCount, suffix: '', label: 'Giảng viên cơ hữu IELTS 8.0–8.5' },
@@ -299,10 +325,16 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
 
   const filteredCourses = data.courses.filter((c) => courseTab === 'all' || courseCategory(c) === courseTab);
   const filteredOpen = open.filter((c) => !classBranchFilter || c.branchId === classBranchFilter);
-  const spotlightClass = open.find((c) => c.seats > 0) || open[0];
+  // Ưu tiên lớp mở có ngày khai giảng sắp tới (không hiện ngày khai giảng cũ trong quá khứ ở Hero)
+  const spotlightClass =
+    open.find((c) => c.seats > 0 && c.startDate && c.startDate >= today) ||
+    open.find((c) => c.seats > 0) ||
+    open[0];
   const spotlightCourse = spotlightClass ? find(data.courses, spotlightClass.courseId) : null;
   const spotlightBranch = spotlightClass ? find(data.branches, spotlightClass.branchId) : null;
-  const heroTeacher = featuredTeachers[activeSlide % Math.max(1, featuredTeachers.length)] || featuredTeachers[0];
+  const slideIdx = activeSlide % Math.max(1, featuredTeachers.length);
+  const heroTeacher = featuredTeachers[slideIdx] || featuredTeachers[0];
+  const heroMeta = (heroTeacher && TEACHER_DETAILS[heroTeacher.photo]) || {};
   const branchOnMap = find(data.branches, mapBranch).id ? find(data.branches, mapBranch) : data.branches[0];
 
   return (
@@ -310,15 +342,30 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
       <ScrollProgress />
       <div className="hidden md:block"><BackToTop /></div>
 
-      {/* HEADER */}
+      {/* HEADER — GỌN GÀNG 1 DÒNG, KHÔNG RỚT CHỮ */}
       <header className={`abc-header ${scrolled ? 'scrolled' : ''}`}>
         <div className="abc-wrap">
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center justify-between gap-4">
             <Logo />
-            <nav aria-label="Điều hướng chính" className="abc-navpill hidden xl:flex">
-              {nav.map(([id, label]) => <a key={id} href={`#${id}`} onClick={jump(id)}>{label}</a>)}
+
+            <nav aria-label="Điều hướng chính" className="abc-navpill hidden lg:flex">
+              {nav.map(([id, label]) => (
+                <a key={id} href={`#${id}`} onClick={jump(id)}>
+                  {label}
+                </a>
+              ))}
             </nav>
-            <div className="flex items-center gap-2">
+
+            <div className="flex shrink-0 items-center gap-2">
+              {internal && (
+                <a
+                  className="hidden whitespace-nowrap rounded-full px-3 py-2 text-xs font-bold text-stone-600 no-underline transition hover:bg-stone-200/60 hover:text-[#111c38] md:inline-flex md:items-center md:gap-1.5"
+                  href={user ? '#/app/dashboard' : '#/login'}
+                >
+                  <Ic name={user ? 'arrow-right' : 'lock'} />
+                  <span>{user ? 'Quản trị' : 'Nhân viên'}</span>
+                </a>
+              )}
               {internal && (
                 <a
                   href="#/student"
@@ -327,29 +374,20 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
                   }`}
                 >
                   <Ic name="user-graduate" weight="fill" className="text-[#e54d2e]" />
-                  <span>{studentUser ? `${studentUser.code} · Lớp & Học phí` : 'Cổng học viên'}</span>
+                  <span>{studentUser ? `${studentUser.code} · Lớp của tôi` : 'Cổng học viên'}</span>
                 </a>
               )}
-              {internal && (
-                <a
-                  className="abc-secondary hidden !px-3.5 !py-2 text-xs no-underline sm:inline-flex"
-                  href={user ? '#/app/dashboard' : '#/login'}
-                >
-                  <Ic name={user ? 'arrow-right' : 'lock'} />
-                  {user ? 'Quản trị' : 'Nhân viên'}
-                </a>
-              )}
-              <button className="abc-primary coral hidden !px-4.5 !py-2.5 text-xs sm:inline-flex" onClick={() => openReg()}>
-                Đăng ký học thử <Ic name="arrow-right" />
+              <button className="abc-primary coral hidden !px-4.5 !py-2 text-xs sm:inline-flex" onClick={() => openReg()}>
+                Đăng ký học thử
               </button>
-              <button className="abc-secondary !px-3.5 !py-2 xl:hidden" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
+              <button className="abc-secondary !px-3 !py-2 lg:hidden" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
                 <Ic name={menu ? 'xmark' : 'bars'} />
               </button>
             </div>
           </div>
 
           {menu && (
-            <nav className="mt-3 grid gap-1 rounded-2xl border border-stone-200 bg-white p-3 shadow-xl xl:hidden" aria-label="Điều hướng di động">
+            <nav className="mt-3 grid gap-1 rounded-2xl border border-stone-200 bg-white p-3 shadow-xl lg:hidden" aria-label="Điều hướng di động">
               {nav.map(([id, label]) => (
                 <a key={id} className="rounded-xl px-4 py-2 text-sm font-bold text-[#111c38] hover:bg-stone-100" href={`#${id}`} onClick={jump(id)}>
                   {label}
@@ -377,13 +415,13 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
         </div>
       </header>
 
-      {/* HERO SECTION — EDITORIAL & REAL CLASSROOM PHOTOGRAPHY */}
+      {/* HERO SECTION — CÂN ĐỐI, KHÔNG ĐÈ THẺ, ẢNH LỚP HỌC THẬT SẮC NÉT */}
       <section className="abc-hero relative isolate overflow-hidden" id="ve-chung-toi">
         <span className="abc-dots" />
-        <div className="abc-wrap relative z-10 grid items-center gap-12 pb-16 pt-10 md:pb-22 md:pt-14 lg:grid-cols-[1.06fr_0.94fr]">
+        <div className="abc-wrap relative z-10 grid items-center gap-10 pb-14 pt-8 md:pb-18 md:pt-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
           <div>
             <Reveal>
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-stone-300/80 bg-white/90 px-4 py-1.5 text-xs font-bold text-stone-700 shadow-2xs">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-stone-300/80 bg-white/95 px-4 py-1.5 text-xs font-bold text-stone-700 shadow-2xs">
                 <span className="abc-live-dot size-2 rounded-full bg-emerald-600" />
                 <span>Đang mở ghi danh khóa mới tại {data.branches.length} cơ sở {SITE.city}</span>
               </div>
@@ -409,119 +447,142 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
                   <span>Đăng ký học thử & Xem học phí</span>
                   <Ic name="arrow-right" className="transition-transform duration-200 group-hover:translate-x-1" />
                 </button>
-                <a href="#lop-mo" onClick={jump('lop-mo')} className="abc-secondary !px-6 !py-4 !text-[15px] no-underline">
-                  Xem lịch khai giảng
+                <a href="#giang-vien" onClick={jump('giang-vien')} className="abc-secondary !px-6 !py-4 !text-[15px] no-underline">
+                  Gặp gỡ 4 giảng viên
                 </a>
               </div>
             </Reveal>
 
-            {/* Cụm chân dung 4 thầy giáo thật ngay dưới Hero CTA */}
-            {featuredTeachers.length > 0 && (
-              <Reveal delay={140} className="mt-10 flex flex-wrap items-center gap-4 border-t border-stone-200/90 pt-6">
-                <div className="flex -space-x-3">
-                  {featuredTeachers.slice(0, 4).map((t, idx) => (
+            {/* Thẻ lớp sắp khai giảng đặt gọn bên cột trái, rõ ràng, không đè lên ảnh */}
+            {spotlightClass && spotlightCourse && (
+              <Reveal delay={130} className="mt-8 max-w-xl">
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-stone-200/90 bg-white px-5 py-4 shadow-sm">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+                      <span className="text-[#0f766e]">● LỚP ĐANG MỞ GHI DANH</span>
+                      <span className="text-stone-300">|</span>
+                      <span className="text-stone-600">Còn {spotlightClass.seats} chỗ trống</span>
+                    </div>
+                    <p className="mt-1 text-[15px] font-extrabold text-[#111c38]">
+                      {spotlightCourse.name} <span className="font-semibold text-stone-500">({spotlightClass.code})</span>
+                    </p>
+                    <p className="mt-0.5 text-xs text-stone-500">
+                      {spotlightBranch?.name} · {spotlightClass.schedule}
+                      {spotlightClass.startDate >= today ? ` · Khai giảng ${dmy(spotlightClass.startDate)}` : ''}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3.5">
+                    <div className="text-right">
+                      <span className="block text-[11px] font-bold text-stone-400">Học phí</span>
+                      <b className="text-base font-extrabold text-[#e54d2e]">{vnd(spotlightCourse.fee)}</b>
+                    </div>
                     <button
-                      key={t.id}
                       type="button"
-                      onClick={() => setActiveSlide(idx)}
-                      title={`Xem ảnh lớp thầy ${t.name}`}
-                      className={`relative size-11 cursor-pointer overflow-hidden rounded-full border-2 transition-transform hover:z-10 hover:scale-110 ${
-                        activeSlide === idx ? 'z-10 border-[#e54d2e] ring-2 ring-[#e54d2e]/30' : 'border-white'
-                      }`}
+                      onClick={() => openReg({ classId: spotlightClass.id, courseId: spotlightCourse.id })}
+                      className="abc-primary !px-4 !py-2.5 text-xs"
                     >
-                      {t.photo ? (
-                        <img src={t.photo} alt={t.name} className="size-full object-cover object-top" />
-                      ) : (
-                        <span className="grid size-full place-items-center bg-[#111c38] text-xs font-bold text-white">{t.name.split(' ').at(-1)?.[0]}</span>
-                      )}
+                      Giữ chỗ →
                     </button>
-                  ))}
-                </div>
-                <div className="text-xs leading-snug text-stone-600">
-                  <b className="block text-sm text-[#111c38]">100% Giảng viên cơ hữu trực tiếp đứng lớp</b>
-                  <span>Chứng chỉ TESOL, CELTA, Cambridge & IELTS 8.0–8.5 · Bấm ảnh để xem lớp học thật</span>
+                  </div>
                 </div>
               </Reveal>
             )}
           </div>
 
-          {/* Cột phải Hero: Khung ảnh lớp học thật có hiệu ứng chuyển ảnh & nghiêng 3D */}
-          <Reveal delay={120} className="relative mx-auto w-full max-w-[460px]">
+          {/* Cột phải Hero: Khung Gallery trình chiếu 4 thầy giáo cân đối, tách bạch phần ảnh và phần thông tin */}
+          <Reveal delay={110} className="mx-auto w-full max-w-[475px]">
             <div
               onMouseEnter={() => setPauseSlide(true)}
               onMouseLeave={() => setPauseSlide(false)}
-              className="relative"
             >
-              <Tilt max={4} className="relative">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border-4 border-white bg-stone-200 shadow-[0_28px_60px_-20px_rgba(17,28,56,0.28)]">
-                  {featuredTeachers.map((t, idx) => (
-                    <img
-                      key={t.id}
-                      src={t.photo || SITE.heroImage}
-                      alt={`Thầy ${t.name} trên lớp học ABC English`}
-                      fetchpriority={idx === activeSlide ? 'high' : 'auto'}
-                      className={`absolute inset-0 size-full object-cover object-top transition-all duration-700 ease-out ${
-                        idx === activeSlide ? 'scale-100 opacity-100' : 'pointer-events-none scale-105 opacity-0'
-                      }`}
-                    />
-                  ))}
+              <Tilt max={3.5}>
+                <div className="overflow-hidden rounded-[1.85rem] border border-stone-200/90 bg-white p-3 shadow-[0_24px_54px_-20px_rgba(17,28,56,0.22)]">
+                  {/* Khung ảnh tỷ lệ đẹp, không bị thẻ nào đè lên */}
+                  <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-[1.35rem] bg-stone-200">
+                    {featuredTeachers.map((t, idx) => (
+                      <img
+                        key={t.id}
+                        src={t.photo || SITE.heroImage}
+                        alt={`Thầy ${t.name} trên lớp học ABC English`}
+                        fetchpriority={idx === slideIdx ? 'high' : 'auto'}
+                        className={`absolute inset-0 size-full object-cover object-top transition-all duration-700 ease-out ${
+                          idx === slideIdx ? 'scale-100 opacity-100' : 'pointer-events-none scale-105 opacity-0'
+                        }`}
+                      />
+                    ))}
 
-                  {/* Lớp phủ chân ảnh ghi tên thầy & chủ đề bài giảng trên bảng */}
+                    <div className="absolute inset-x-3.5 top-3.5 flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#111c38]/80 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
+                        <span className="size-1.5 rounded-full bg-amber-400" /> Lớp học thực tế tại ABC
+                      </span>
+                      {heroTeacher?.ielts && (
+                        <span className="rounded-full bg-white/92 px-3 py-1 text-[11px] font-extrabold text-[#111c38] shadow-xs">
+                          IELTS {heroTeacher.ielts}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Thanh thông tin giảng viên nằm gọn bên dưới ảnh trong cùng khung trắng */}
                   {heroTeacher && (
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b1326]/92 via-[#0b1326]/50 to-transparent p-6 pt-16 text-white">
-                      <div className="flex items-end justify-between gap-3">
-                        <div>
-                          <span className="inline-block rounded-full bg-white/18 px-3 py-0.5 text-[11px] font-bold tracking-wide text-amber-300 backdrop-blur-xs">
-                            {TEACHER_TOPICS[heroTeacher.photo] || heroTeacher.specialty}
-                          </span>
-                          <h3 className="mt-1.5 text-lg font-extrabold tracking-tight text-white">
+                    <div className="px-2 pb-1.5 pt-3.5">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="truncate text-[11px] font-extrabold uppercase tracking-wider text-[#e54d2e]">
+                            {heroMeta.topic || heroTeacher.specialty}
+                          </p>
+                          <h3 className="mt-0.5 text-lg font-extrabold tracking-tight text-[#111c38]">
                             Thầy {heroTeacher.name}
                           </h3>
-                          <p className="text-xs text-stone-200">
-                            {heroTeacher.specialty} {heroTeacher.ielts ? `· IELTS ${heroTeacher.ielts}` : ''}
+                          <p className="truncate text-xs font-medium text-stone-500">
+                            {heroTeacher.degree || heroTeacher.specialty}
                           </p>
                         </div>
-                        <div className="flex gap-1.5 pb-1">
-                          {featuredTeachers.map((t, idx) => (
-                            <button
-                              key={t.id}
-                              type="button"
-                              aria-label={`Ảnh giảng viên ${idx + 1}`}
-                              onClick={() => setActiveSlide(idx)}
-                              className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
-                                idx === activeSlide ? 'w-6 bg-[#e54d2e]' : 'w-1.5 bg-white/50 hover:bg-white'
-                              }`}
-                            />
-                          ))}
+
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          <button
+                            type="button"
+                            aria-label="Giảng viên trước"
+                            onClick={() => setActiveSlide((slideIdx - 1 + featuredTeachers.length) % featuredTeachers.length)}
+                            className="grid size-9 cursor-pointer place-items-center rounded-full border border-stone-200 bg-[#faf8f4] text-stone-700 transition hover:border-[#111c38] hover:bg-[#111c38] hover:text-white"
+                          >
+                            <Ic name="arrow-left" />
+                          </button>
+                          <button
+                            type="button"
+                            aria-label="Giảng viên tiếp theo"
+                            onClick={() => setActiveSlide((slideIdx + 1) % featuredTeachers.length)}
+                            className="grid size-9 cursor-pointer place-items-center rounded-full border border-stone-200 bg-[#faf8f4] text-stone-700 transition hover:border-[#111c38] hover:bg-[#111c38] hover:text-white"
+                          >
+                            <Ic name="arrow-right" />
+                          </button>
                         </div>
+                      </div>
+
+                      {/* 4 ảnh thu nhỏ để bấm chuyển nhanh từng thầy */}
+                      <div className="mt-3 grid grid-cols-4 gap-2 border-t border-stone-100 pt-3">
+                        {featuredTeachers.slice(0, 4).map((t, idx) => (
+                          <button
+                            key={t.id}
+                            type="button"
+                            onClick={() => setActiveSlide(idx)}
+                            className={`flex cursor-pointer items-center gap-2 rounded-xl border p-1.5 text-left transition ${
+                              idx === slideIdx
+                                ? 'border-[#e54d2e] bg-[#fff5f2]'
+                                : 'border-stone-200/70 bg-[#faf8f4] opacity-75 hover:opacity-100'
+                            }`}
+                          >
+                            <img src={t.photo} alt={t.name} className="size-8 shrink-0 rounded-lg object-cover object-top" />
+                            <span className="min-w-0 truncate text-[11px] font-bold text-[#111c38]">
+                              {t.name.split(' ').slice(-2).join(' ')}
+                            </span>
+                          </button>
+                        ))}
                       </div>
                     </div>
                   )}
                 </div>
               </Tilt>
-
-              {/* Thẻ vé giữ chỗ lớp sắp khai giảng nổi tự nhiên góc dưới trái */}
-              {spotlightClass && spotlightCourse && (
-                <div className="abc-float mt-4 rounded-2xl border border-stone-200/90 bg-white/95 p-4 shadow-xl backdrop-blur-md sm:absolute sm:-bottom-6 sm:-left-8 sm:mt-0 sm:w-76">
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-extrabold">
-                    <span className="text-[#0f766e]">● ĐANG NHẬN ĐĂNG KÝ ({spotlightClass.seats} CHỖ)</span>
-                    <span className="text-[#e54d2e]">{vnd(spotlightCourse.fee)}</span>
-                  </div>
-                  <p className="mt-1 text-sm font-extrabold text-[#111c38]">
-                    {spotlightCourse.name}
-                  </p>
-                  <p className="mt-0.5 text-xs text-stone-500">
-                    {spotlightBranch?.name} · {spotlightClass.schedule}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => openReg({ classId: spotlightClass.id, courseId: spotlightCourse.id })}
-                    className="mt-2.5 inline-flex cursor-pointer items-center gap-1.5 text-xs font-extrabold text-[#111c38] hover:text-[#e54d2e]"
-                  >
-                    Đăng ký giữ chỗ lớp {spotlightClass.code} <Ic name="arrow-right" />
-                  </button>
-                </div>
-              )}
             </div>
           </Reveal>
         </div>
@@ -544,7 +605,7 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
       <section className="border-b border-stone-200/80 bg-white py-10">
         <div className="abc-wrap grid grid-cols-2 gap-6 lg:grid-cols-4">
           {stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 70} className="border-l-2 border-[#e54d2e]/30 pl-4">
+            <Reveal key={s.label} delay={i * 70} className="border-l-2 border-[#e54d2e]/35 pl-4">
               <b className="block text-3xl font-extrabold tracking-tight text-[#111c38] md:text-4xl">
                 {s.text ?? <><CountUp to={s.n} />{s.suffix}</>}
               </b>
@@ -554,87 +615,179 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
         </div>
       </section>
 
-      {/* ĐỘI NGŨ 4 GIÁO VIÊN CỦA TRUNG TÂM (HIỂN THỊ CHÂN DUNG 3:4 SẮC NÉT) */}
+      {/* KHU VỰC GIỚI THIỆU 4 GIÁO VIÊN CỠ LỚN (LƯỚI 2×2 RỘNG RÃI, NỔI BẬT) */}
       <section id="giang-vien" className="abc-section">
         <div className="abc-wrap">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
             <SectionTitle
-              eyebrow="Đội ngũ giảng dạy"
-              title="Những người thầy trực tiếp"
-              accent="đồng hành trên lớp."
-              desc="Không dùng trợ giảng dạy thay. Mỗi lớp học đều do đội ngũ giảng viên cơ hữu giàu kinh nghiệm sư phạm trực tiếp giảng dạy, sửa bài và theo sát tiến độ từng buổi."
+              eyebrow="Đội ngũ giảng viên cơ hữu"
+              title="Bốn người thầy trực tiếp"
+              accent="đứng lớp & đồng hành."
+              desc="Tại ABC English, mỗi lớp học đều do đội ngũ giảng viên cơ hữu giàu kinh nghiệm sư phạm trực tiếp giảng dạy từ buổi đầu tiên đến kỳ thi cuối khóa. Bấm vào ảnh để xem rõ hình ảnh lớp học thực tế."
             />
-            <button type="button" onClick={() => consult({ need: 'test' })} className="abc-secondary mb-11 !px-5 !py-3 text-xs">
-              Đặt lịch kiểm tra đầu vào cùng giảng viên <Ic name="arrow-right" />
+            <button type="button" onClick={() => consult({ need: 'test' })} className="abc-secondary mb-10 !px-5 !py-3 text-xs">
+              Đặt lịch kiểm tra trình độ cùng thầy <Ic name="arrow-right" />
             </button>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredTeachers.map((t, i) => (
-              <Reveal key={t.id} delay={i * 85} className="h-full">
-                <article className="group abc-card abc-hover flex h-full flex-col overflow-hidden">
-                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-stone-200">
-                    {t.photo ? (
-                      <img
-                        src={t.photo}
-                        alt={`Giảng viên ${t.name}`}
-                        loading="lazy"
-                        className="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-106"
-                      />
-                    ) : (
-                      <div className="grid size-full place-items-center bg-[#111c38] text-5xl font-extrabold text-white">
-                        {t.name.split(' ').at(-1)?.[0]}
-                      </div>
-                    )}
+          <div className="grid gap-7 lg:grid-cols-2">
+            {featuredTeachers.map((t, i) => {
+              const meta = TEACHER_DETAILS[t.photo] || {};
+              return (
+                <Reveal key={t.id} delay={(i % 2) * 90} className="h-full">
+                  <article className="group abc-card abc-hover abc-spot grid h-full overflow-hidden sm:grid-cols-[255px_1fr] xl:grid-cols-[280px_1fr]">
+                    {/* Cột ảnh chân dung lớn (rộng 280px, cao ~380px trên máy tính) */}
+                    <div
+                      onClick={() => t.photo && setZoomTeacher({ ...t, meta })}
+                      className={`relative aspect-[4/4.6] w-full overflow-hidden bg-stone-200 sm:aspect-auto sm:min-h-[370px] ${t.photo ? 'cursor-zoom-in' : ''}`}
+                    >
+                      {t.photo ? (
+                        <img
+                          src={t.photo}
+                          alt={`Giảng viên ${t.name}`}
+                          loading="lazy"
+                          className="size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="grid size-full place-items-center bg-[#111c38] text-5xl font-extrabold text-white">
+                          {t.name.split(' ').at(-1)?.[0]}
+                        </div>
+                      )}
 
-                    {/* Nhãn điểm IELTS / Chứng chỉ nổi tinh tế góc trên */}
-                    <div className="absolute left-3.5 top-3.5 flex flex-wrap gap-1.5">
-                      {t.ielts && (
-                        <span className="rounded-full bg-[#111c38]/85 px-3 py-1 text-[11px] font-extrabold text-amber-300 backdrop-blur-xs">
-                          IELTS {t.ielts}
+                      <div className="absolute left-3.5 top-3.5 flex flex-wrap gap-1.5">
+                        {t.ielts && (
+                          <span className="rounded-full bg-[#111c38]/90 px-3.5 py-1 text-xs font-extrabold text-amber-300 shadow-sm backdrop-blur-xs">
+                            IELTS {t.ielts}
+                          </span>
+                        )}
+                      </div>
+
+                      {t.photo && (
+                        <span className="absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold text-[#111c38] opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100">
+                          Phóng to ảnh
                         </span>
                       )}
                     </div>
 
-                    {/* Chủ đề trên bảng hiện lên khi di chuột */}
-                    {TEACHER_TOPICS[t.photo] && (
-                      <div className="absolute inset-x-3 bottom-3 translate-y-2 rounded-xl bg-white/92 px-3 py-2 text-[11px] font-bold text-[#111c38] opacity-0 shadow-md backdrop-blur-xs transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                        Chuyên đề: <span className="text-[#e54d2e]">{TEACHER_TOPICS[t.photo]}</span>
+                    {/* Cột hồ sơ chi tiết rộng rãi */}
+                    <div className="flex flex-col justify-between p-6 sm:p-7">
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-xs font-extrabold uppercase tracking-wider text-[#e54d2e]">
+                            {t.specialty || 'Giảng viên Anh ngữ'}
+                          </span>
+                          {meta.exp && (
+                            <span className="rounded-full bg-[#faf8f4] px-2.5 py-0.5 text-[11px] font-bold text-stone-600 border border-stone-200/80">
+                              {meta.exp}
+                            </span>
+                          )}
+                        </div>
+
+                        <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-[#111c38]">
+                          Thầy {t.name}
+                        </h3>
+
+                        {t.degree && (
+                          <p className="mt-1 text-[13px] font-bold text-stone-500">
+                            {t.degree}
+                          </p>
+                        )}
+
+                        <p className="mt-3.5 text-[14px] leading-relaxed text-stone-600">
+                          {meta.extraBio || t.bio}
+                        </p>
+
+                        {meta.tags?.length > 0 && (
+                          <div className="mt-4 flex flex-wrap gap-1.5">
+                            {meta.tags.map((tag) => (
+                              <span
+                                key={tag}
+                                className="rounded-lg border border-stone-200/90 bg-[#faf8f4] px-2.5 py-1 text-xs font-semibold text-[#111c38]"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
-                    )}
-                  </div>
 
-                  <div className="flex flex-1 flex-col justify-between p-5">
-                    <div>
-                      <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#e54d2e]">
-                        {t.specialty || 'Giảng viên Anh ngữ'}
-                      </p>
-                      <h3 className="mt-1 text-lg font-extrabold tracking-tight text-[#111c38]">
-                        Thầy {t.name}
-                      </h3>
-                      {t.degree && (
-                        <p className="mt-1 text-xs font-semibold text-stone-500">{t.degree}</p>
-                      )}
-                      {t.bio && (
-                        <p className="mt-2.5 text-xs leading-relaxed text-stone-600">{t.bio}</p>
-                      )}
+                      <div className="mt-6 border-t border-stone-100 pt-4">
+                        {meta.topic && (
+                          <p className="mb-3 text-xs text-stone-500">
+                            Bài giảng trên lớp: <b className="text-[#111c38]">{meta.topic}</b>
+                          </p>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => openReg()}
+                          className="abc-primary !px-5 !py-2.5 text-xs"
+                        >
+                          <span>Đăng ký học thử cùng thầy</span>
+                          <Ic name="arrow-right" />
+                        </button>
+                      </div>
                     </div>
-
-                    <button
-                      type="button"
-                      onClick={() => openReg()}
-                      className="mt-4 inline-flex cursor-pointer items-center gap-1.5 border-t border-stone-100 pt-3.5 text-xs font-extrabold text-[#111c38] transition-colors group-hover:text-[#e54d2e]"
-                    >
-                      <span>Đăng ký lớp học thử</span>
-                      <Ic name="arrow-right" className="transition-transform duration-200 group-hover:translate-x-1" />
-                    </button>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
+
+      {/* HỘP THOẠI PHÓNG TO ẢNH LỚP HỌC CỦA GIÁO VIÊN */}
+      {zoomTeacher && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setZoomTeacher(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-h-[92vh] w-full max-w-3xl overflow-hidden rounded-3xl bg-white shadow-2xl md:grid md:grid-cols-[1.1fr_0.9fr]"
+          >
+            <button
+              type="button"
+              aria-label="Đóng ảnh"
+              onClick={() => setZoomTeacher(null)}
+              className="absolute right-3.5 top-3.5 z-10 grid size-9 cursor-pointer place-items-center rounded-full bg-white/90 text-[#111c38] shadow-md hover:bg-white"
+            >
+              <Ic name="xmark" />
+            </button>
+            <div className="max-h-[70vh] bg-stone-100 md:max-h-[88vh]">
+              <img src={zoomTeacher.photo} alt={zoomTeacher.name} className="size-full object-cover object-top" />
+            </div>
+            <div className="flex flex-col justify-between p-6 sm:p-8">
+              <div>
+                <span className="text-xs font-extrabold uppercase tracking-wider text-[#e54d2e]">
+                  {zoomTeacher.specialty}
+                </span>
+                <h3 className="mt-1.5 text-2xl font-extrabold text-[#111c38]">Thầy {zoomTeacher.name}</h3>
+                <p className="mt-1 text-sm font-semibold text-stone-500">
+                  {[zoomTeacher.degree, zoomTeacher.ielts && `IELTS ${zoomTeacher.ielts}`].filter(Boolean).join(' · ')}
+                </p>
+                <p className="mt-4 text-sm leading-relaxed text-stone-600">
+                  {zoomTeacher.meta?.extraBio || zoomTeacher.bio}
+                </p>
+                {zoomTeacher.meta?.topic && (
+                  <div className="mt-4 rounded-xl bg-[#faf8f4] p-3.5 text-xs text-stone-600 border border-stone-200/80">
+                    Chuyên đề lớp học trong ảnh:<br />
+                    <b className="mt-0.5 block text-sm text-[#111c38]">{zoomTeacher.meta.topic}</b>
+                  </div>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => { setZoomTeacher(null); openReg(); }}
+                className="abc-primary coral mt-6 w-full !py-3 text-xs"
+              >
+                Đăng ký học thử cùng thầy {zoomTeacher.name.split(' ').slice(-1)[0]} <Ic name="arrow-right" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* CHƯƠNG TRÌNH ĐÀO TẠO */}
       <section id="khoa-hoc" className="abc-section abc-soft">
@@ -646,7 +799,7 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
               accent="học phí niêm yết công khai."
               desc="Mỗi khóa học kéo dài 24 buổi với giáo trình chuẩn hóa và bài kiểm tra đánh giá cuối kỳ."
             />
-            <div className="mb-11 flex flex-wrap gap-2">
+            <div className="mb-10 flex flex-wrap gap-2">
               {[
                 ['all', `Tất cả (${data.courses.length})`],
                 ['kids', 'Thiếu nhi (6–11 tuổi)'],
@@ -753,7 +906,7 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
               desc={`Giữ chỗ miễn phí ${CFG.holdDays} ngày ngay trên hệ thống. Sau khi đăng ký, học viên xem được ngay phòng học, lịch 24 buổi và chi tiết học phí.`}
             />
             {data.branches.length > 1 && (
-              <div className="mb-11 flex flex-wrap gap-1.5">
+              <div className="mb-10 flex flex-wrap gap-1.5">
                 <button
                   type="button"
                   onClick={() => setClassBranchFilter('')}
@@ -824,7 +977,14 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
                           </p>
                           <p className="flex items-center gap-2">
                             <Ic name="clock" weight="fill" className="text-[#111c38]" />
-                            <span>Khai giảng: <b className="text-stone-800">{dmy(c.startDate) || 'Đang cập nhật'}</b> · {course.sessions} buổi</span>
+                            <span>
+                              {c.startDate && c.startDate >= today ? (
+                                <>Khai giảng: <b className="text-stone-800">{dmy(c.startDate)}</b></>
+                              ) : (
+                                <b className="text-stone-800">Đang nhận ghi danh bổ sung</b>
+                              )}{' '}
+                              · {course.sessions} buổi
+                            </span>
                           </p>
                           {teacher.name && (
                             <p className="flex items-center gap-2">
