@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+/* ABC English – Phong cách Fintora Ice Blue (tĩnh, không hiệu ứng động):
+ * nền băng xanh dịu #F4F7FE, thẻ trắng sạch #FFFFFF viền #E2EAF6,
+ * chữ xanh navy trầm #132347, chữ phụ #6B7C9C, mảng nhấn Ice Blue #D7E5FF → #BFD4FF,
+ * màu xanh điểm nhấn chính #3E63C9 (từ đường biểu đồ Fintora). */
+@theme {
+  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+
+  --color-brand: #3e63c9;
+  --color-brand-hover: #3152b0;
+  --color-brand-light: #80a0f0;
+  --color-ink: #132347;
+  --color-paper: #f4f7fe;
+  --color-clay: #3e63c9;
+  --color-sun: #d98a1c;
+  --color-navy: #132347;
+  --color-coral: #3e63c9;
+  --color-teal-brand: #258f8c;
+
+  /* Thang màu Fintora Ice Blue / Periwinkle Cobalt */
+  --color-blue-50: #f2f6ff; --color-blue-100: #e3ecff; --color-blue-200: #c8dbff; --color-blue-300: #a4c0fb;
+  --color-blue-400: #7a9ef2; --color-blue-500: #5179e0; --color-blue-600: #3e63c9; --color-blue-700: #3152b0;
+  --color-blue-800: #27418f; --color-blue-900: #1d316c; --color-blue-950: #132347;
+
+  /* Indigo hài hòa với Ice Blue */
+  --color-indigo-50: #f3f5ff; --color-indigo-100: #e5eaff; --color-indigo-200: #ccd6ff; --color-indigo-300: #aabafd;
+  --color-indigo-400: #8397f5; --color-indigo-500: #5f75e4; --color-indigo-600: #495fd1; --color-indigo-700: #3a4cb3;
+  --color-indigo-800: #2f3e90; --color-indigo-900: #243172; --color-indigo-950: #151e49;
+
+  /* Tím dịu cho trạng thái bảo lưu / học bù */
+  --color-violet-50: #f6f4ff; --color-violet-100: #ede9fe; --color-violet-200: #ddd6fe; --color-violet-300: #c4b5fd;
+  --color-violet-400: #a78bfa; --color-violet-500: #8b5cf6; --color-violet-600: #7c3aed; --color-violet-700: #6d28d9;
+  --color-violet-800: #5b21b6; --color-violet-900: #4c1d95; --color-violet-950: #2e1065;
+  --color-purple-50: #f8f5ff; --color-purple-100: #f1e8ff; --color-purple-200: #e4d4ff; --color-purple-300: #cfb3fe;
+  --color-purple-400: #b68bf9; --color-purple-500: #9964ef; --color-purple-600: #7e44dc; --color-purple-700: #6833bd;
+  --color-purple-800: #552a9a; --color-purple-900: #43227a; --color-purple-950: #29134d;
+
+  /* Xám xanh mát Fintora (Cool Periwinkle Slate) */
+  --color-slate-50: #f6f9ff; --color-slate-100: #eef3fc; --color-slate-200: #dfe7f5; --color-slate-300: #c6d3ea;
+  --color-slate-400: #95a5c4; --color-slate-500: #6b7c9c; --color-slate-600: #4e5f80; --color-slate-700: #364769;
+  --color-slate-800: #213256; --color-slate-900: #132347; --color-slate-950: #0b1630;
+
+  --color-amber-300: #f9d57d; --color-amber-400: #e8a838; --color-amber-500: #c98518;
+  --color-teal-50: #effaf9; --color-teal-100: #d6f3f1; --color-teal-200: #aee6e3; --color-teal-300: #7fd4d0;
+  --color-teal-400: #4cbcb7; --color-teal-500: #2fa19d; --color-teal-600: #238380; --color-teal-700: #1e6b69;
+  --color-teal-800: #1b5655; --color-teal-900: #184746;
+  --color-rose-600: #cf3452; --color-rose-700: #ad2641; --color-red-600: #cf344a; --color-red-700: #ae273a;
+
+  --radius-4xl: 1.5rem;
+  --shadow-soft: 0 10px 28px -16px rgba(19, 35, 71, 0.12), 0 2px 6px -2px rgba(19, 35, 71, 0.04);
+
+  /* Tắt toàn bộ hiệu ứng động theo yêu cầu */
+  --animate-fade-in: none;
+  --animate-fade-up: none;
+  --animate-pop: none;
+  --animate-toast: none;
+  --animate-grow: none;
+  --animate-marquee: none;
+  --animate-float: none;
+  --animate-pulse-subtle: none;
+  --animate-slide-in-left: none;
+  --animate-slide-in-right: none;
+}
+
+html { scroll-behavior: auto; }
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea, svg text {
+  font-family: inherit;
+}
+
+table, td, th, dl dd, svg text {
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: #c8dbff;
+  color: #132347;
+}
+
+:focus-visible {
+  outline: 2px solid #5179e0;
+  outline-offset: 2px;
+}
+
+.glass-card {
+  background: #ffffff;
+  border: 1px solid #e2eaf6;
+  box-shadow: var(--shadow-soft);
+}
+
+.gradient-text {
+  color: #3e63c9;
+}
+
+.highlight {
+  background: linear-gradient(transparent 68%, rgba(200, 219, 255, 0.75) 68% 95%, transparent 95%);
+}
+
+/* Thanh cuộn mảnh, sạch */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c6d3ea;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #95a5c4;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+}
+
+/* ===== Khu vực quản trị Fintora Ice Blue (tĩnh, sạch, dễ đọc) ===== */
+.page-in tbody tr > td:first-child { box-shadow: inset 0 0 0 0 #3e63c9; }
+.page-in tbody tr:hover > td:first-child { box-shadow: inset 3px 0 0 0 #3e63c9; }
+.flat-tables .table-card { border: 1px solid #e7eef9; box-shadow: none; border-radius: 0.875rem; margin-bottom: 0; background: #ffffff; }
+.lift { transition: border-color 0.15s ease, background-color 0.15s ease; }
+.lift:hover { border-color: #c2d4f5; }
+.nav-item { transition: background-color 0.15s ease, color 0.15s ease; }
+
+/* Nền trang quản trị: sương xanh băng Fintora siêu dịu, hoàn toàn tĩnh */
+.work-bg {
+  background-color: #f4f7fe;
+  background-image:
+    radial-gradient(58% 46% at 0% 0%, rgba(206, 224, 255, 0.55) 0%, transparent 70%),
+    radial-gradient(52% 48% at 100% 100%, rgba(208, 224, 255, 0.5) 0%, transparent 70%);
+}
+
+/* Nền trang đăng nhập Fintora Ice Blue + Lưới kiến trúc mờ dần (tĩnh 100%) */
+.fintora-bg {
+  position: relative;
+  overflow: hidden;
+  background-color: #eef4ff;
+  background-image:
+    radial-gradient(540px circle at 50% 48%, rgba(255, 255, 255, 0.75) 0%, transparent 72%),
+    radial-gradient(62% 56% at 6% 4%, #c9ddff 0%, transparent 64%),
+    radial-gradient(56% 54% at 96% 96%, #cbdfff 0%, transparent 66%),
+    radial-gradient(48% 44% at 90% 10%, #e4eeff 0%, transparent 64%),
+    linear-gradient(145deg, #e7efff 0%, #f5f8ff 50%, #e3edff 100%);
+}
+.fintora-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(62, 99, 201, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(62, 99, 201, 0.075) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(70% 66% at 50% 48%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(70% 66% at 50% 48%, #000 30%, transparent 100%);
+}
+.fintora-panel-blue {
+  background:
+    radial-gradient(75% 60% at 88% 12%, rgba(255, 255, 255, 0.42) 0%, transparent 62%),
+    radial-gradient(70% 55% at 14% 92%, rgba(164, 192, 251, 0.45) 0%, transparent 65%),
+    linear-gradient(160deg, #d7e5ff 0%, #c1d6ff 48%, #d4e3ff 100%);
+  border: 1px solid #c7d9fc;
+}
+.fintora-btn {
+  background: linear-gradient(90deg, #dde9ff 0%, #b7ceff 100%);
+  border: 1px solid #96b6f6;
+  color: #132347;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.fintora-btn:hover:not(:disabled) {
+  background: linear-gradient(90deg, #cfe0ff 0%, #a5c2ff 100%);
+  border-color: #7ea3f2;
+}
+.fintora-banner {
+  background:
+    radial-gradient(46% 90% at 94% 12%, rgba(255, 255, 255, 0.55) 0%, transparent 68%),
+    linear-gradient(135deg, #e1ecff 0%, #cfe0ff 54%, #e9f1ff 100%);
+  border: 1px solid #c3d7fc;
+}
+.fintora-nav-active {
+  background: linear-gradient(90deg, #dce8ff 0%, #c6daff 100%);
+  border: 1px solid #9ab9f7;
+  color: #0f1f42;
+  box-shadow: inset 3px 0 0 0 #3458c4;
+}
+
+@layer components {
+/* ===== Cổng công khai & Trang chủ tuyển sinh hiện đại ===== */
+.abc-public { background:#f8faff; color:#0f1f44; font-family:var(--font-sans); }
+.abc-wrap { width:min(1220px, 100% - 2.5rem); margin-inline:auto; }
+.abc-header { position:sticky; top:0; z-index:30; padding:.85rem 0; background:rgba(255,255,255,.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(219,230,248,.85); transition:box-shadow .2s ease, background-color .2s ease; }
+.abc-header.scrolled { background:rgba(255,255,255,.96); box-shadow:0 12px 32px -18px rgba(15,31,68,.14); }
+.abc-logo { display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 55%,#132347 100%);border:1px solid rgba(37,99,235,.35);color:#fff;font-size:18px;font-weight:800;box-shadow:0 6px 16px -6px rgba(37,99,235,.45); }
+.abc-navpill { display:flex;align-items:center;gap:.2rem;padding:.3rem;border-radius:9999px;background:#f3f7ff;border:1px solid #dde7fb; }
+.abc-navpill a { padding:.48rem .95rem;border-radius:9999px;font-size:.8rem;font-weight:700;color:#243763;transition:background-color .15s,color .15s; }
+.abc-navpill a:hover { background:#fff;color:#1d4ed8;text-decoration:none;box-shadow:0 2px 8px -4px rgba(19,35,71,.12); }
+.abc-hero {
+  position:relative;
+  background:
+    radial-gradient(620px circle at 86% 16%, rgba(251,146,60,.16) 0%, transparent 62%),
+    radial-gradient(680px circle at 10% 20%, rgba(59,130,246,.16) 0%, transparent 64%),
+    radial-gradient(520px circle at 65% 88%, rgba(45,212,191,.13) 0%, transparent 62%),
+    linear-gradient(170deg,#eef5ff 0%,#ffffff 48%,#f2f7ff 100%);
+}
+.abc-orb { position:absolute; border-radius:9999px; pointer-events:none; filter:blur(56px); opacity:.55; z-index:-1; }
+.abc-orb-a { width:22rem; height:22rem; top:-5rem; left:-6rem; background:#bfdbfe; }
+.abc-orb-b { width:20rem; height:20rem; top:3rem; right:-5rem; background:#fed7aa; }
+.abc-orb-c { width:18rem; height:18rem; bottom:-4rem; left:38%; background:#99f6e4; }
+.abc-dots {
+  position:absolute; inset:0; pointer-events:none; z-index:-1;
+  background-image:radial-gradient(rgba(37,99,235,.13) 1.15px, transparent 1.15px);
+  background-size:26px 26px;
+  mask-image:radial-gradient(75% 70% at 50% 42%, #000 25%, transparent 95%);
+  -webkit-mask-image:radial-gradient(75% 70% at 50% 42%, #000 25%, transparent 95%);
+}
+.abc-hero-title { font-size:clamp(2.35rem,5.2vw,4.15rem); font-weight:800; line-height:1.08; letter-spacing:-.035em; color:#0f1f44; }
+.abc-hero-title .hl {
+  background:linear-gradient(95deg,#1d4ed8 0%,#2563eb 48%,#0d9488 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.abc-pill { display:inline-flex;align-items:center;gap:.5rem;padding:.42rem .95rem;border-radius:9999px;background:#fff;color:#1d4ed8;font-size:.74rem;font-weight:800;letter-spacing:.04em;border:1px solid #c7d9fc;box-shadow:0 4px 14px -6px rgba(37,99,235,.2); }
+.abc-eyebrow { color:#2563eb;font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.65rem; }
+.abc-heading { font-size:clamp(1.85rem,3.6vw,2.75rem);font-weight:800;line-height:1.14;letter-spacing:-.03em;color:#0f1f44; }
+.abc-primary,.abc-secondary { display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:14px;padding:.78rem 1.4rem;font-size:.875rem;font-weight:800;cursor:pointer;transition:transform .16s ease, box-shadow .16s ease, background-color .16s ease, border-color .16s ease; }
+.abc-primary { background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 100%);color:#fff;box-shadow:0 10px 22px -10px rgba(37,99,235,.55); }
+.abc-primary:hover:not(:disabled) { background:linear-gradient(135deg,#1d4ed8 0%,#1e40af 100%); transform:translateY(-1px); box-shadow:0 14px 26px -10px rgba(29,78,216,.65); }
+.abc-primary.coral { background:linear-gradient(135deg,#ff5e45 0%,#f97316 100%); color:#fff; box-shadow:0 12px 24px -10px rgba(249,115,22,.55); }
+.abc-primary.coral:hover:not(:disabled) { background:linear-gradient(135deg,#f04e35 0%,#ea580c 100%); }
+.abc-primary.navy { background:linear-gradient(135deg,#132347 0%,#1e3a8a 100%);color:#fff;box-shadow:0 10px 22px -10px rgba(19,35,71,.45); }
+.abc-primary.navy:hover:not(:disabled) { background:linear-gradient(135deg,#0f1c3a 0%,#172e6e 100%); }
+.abc-secondary { background:#fff;color:#132347;border:1px solid #d7e3f7;box-shadow:0 2px 8px -4px rgba(19,35,71,.08); }
+.abc-secondary:hover:not(:disabled) { background:#f3f7ff;border-color:#adc6f8;transform:translateY(-1px); }
+.abc-secondary:disabled { opacity:.5;cursor:not-allowed; }
+.abc-section { padding:clamp(3.5rem,6.5vw,5.25rem) 0;scroll-margin-top:88px; }
+.abc-soft { background:#eff5ff; }
+.abc-card { background:#fff;border:1px solid #e1ebfa;border-radius:1.35rem;box-shadow:0 12px 32px -18px rgba(15,31,68,.1), 0 2px 6px -2px rgba(15,31,68,.04); }
+.abc-hover { transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.abc-hover:hover { transform:translateY(-4px); border-color:#b8cffc; box-shadow:0 20px 38px -18px rgba(37,99,235,.18), 0 4px 12px -4px rgba(15,31,68,.06); }
+.abc-tile { display:grid;place-items:center;width:3.25rem;height:3.25rem;border-radius:1rem;color:#fff;font-size:1.25rem;font-weight:800; }
+.abc-tile-0 { background:linear-gradient(135deg,#2563eb,#4f46e5); }
+.abc-tile-1 { background:linear-gradient(135deg,#f97316,#ff5e45); }
+.abc-tile-2 { background:linear-gradient(135deg,#0d9488,#14b8a6); }
+.abc-navy { background:linear-gradient(145deg,#0f1f44 0%,#172e66 55%,#1e3a8a 100%);color:#fff; }
+.abc-glass { background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:1.25rem;backdrop-filter:blur(8px); }
+.abc-hero-art { position:relative;display:grid;place-items:center; }
+.abc-ring { position:absolute;border-radius:9999px;border:1px dashed rgba(37,99,235,.22);pointer-events:none; }
+.abc-frame { position:relative;width:min(440px,92%);aspect-ratio:4/5;border-radius:1.75rem;background:linear-gradient(145deg,#dbeafe,#ede9fe);padding:.75rem;box-shadow:0 24px 48px -20px rgba(19,35,71,.22); }
+.abc-frame-in { width:100%;height:100%;border-radius:1.3rem;overflow:hidden;background:linear-gradient(160deg,#f5f8ff,#dce8ff);display:grid;place-items:center;position:relative; }
+.abc-chip { position:absolute;display:flex;align-items:center;gap:.5rem;border-radius:9999px;background:#fff;border:1px solid #dce6f8;padding:.55rem .95rem;font-size:.76rem;font-weight:800;color:#0f1f44;box-shadow:0 12px 26px -10px rgba(15,31,68,.18); }
+.abc-badge-round { position:absolute;display:grid;place-items:center;width:5.6rem;height:5.6rem;border-radius:9999px;background:linear-gradient(135deg,#ff5e45,#f97316);color:#fff;font-size:.68rem;font-weight:800;text-align:center;line-height:1.2;box-shadow:0 12px 24px -8px rgba(249,115,22,.5); }
+.abc-public a:hover { text-decoration:underline; text-underline-offset:4px; }
+.abc-public a.abc-primary:hover,.abc-public a.abc-secondary:hover,.abc-public .abc-navpill a:hover { text-decoration:none; }
+.abc-tr:hover { background:#f2f6ff; }
+}
+
+.abc-dock-btn { display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:9999px;color:#fff;box-shadow:var(--shadow-soft);text-decoration:none!important; }
