@@ -19,25 +19,26 @@ const storedRev = () => { try { const s = localStorage.getItem(KEY); return s ==
 const write = (db) => { try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch { return false; } };
 
 const DEFAULT_TEACHER_PROFILES = [
-  ['gv1', 'Nguyễn Hoàng Nam', 'Giao tiếp & Phản xạ', 'images/gv-1.jpg', 'ThS. TESOL Quốc tế', '8.0', 'Chuyên luyện phản xạ hội thoại & Idioms tự nhiên, giúp học viên mất gốc bật nói tự tin ngay tại lớp.'],
+  ['gv1', 'Phan Thành An', 'Giao tiếp & Phản xạ', 'images/gv-1.jpg', 'ThS. TESOL Quốc tế', '8.0', 'Chuyên luyện phản xạ hội thoại & Idioms tự nhiên, giúp học viên mất gốc bật nói tự tin ngay tại lớp.'],
   ['gv2', 'Trần Minh Phúc', 'Luyện thi IELTS', 'images/gv-2.jpg', 'CELTA · Cử nhân Sư phạm Anh', '8.5', 'Chuyên gia IELTS Speaking & Writing (8.5 Speaking), sửa chi tiết tư duy lập luận và từ vựng học thuật.'],
-  ['gv3', 'Phạm Đức Long', 'Ngữ pháp & Học thuật', 'images/gv-3.jpg', 'Cử nhân Sư phạm Tiếng Anh', '8.0', 'Hệ thống hóa cấu trúc ngữ pháp B1–B2 bằng sơ đồ trực quan, dễ hiểu, áp dụng viết và nói chuẩn xác.'],
-  ['gv4', 'Lê Gia Bảo', 'Cambridge & Giao tiếp', 'images/gv-4.jpg', 'Chứng chỉ Giảng dạy Cambridge', '8.0', 'Phong cách giảng dạy trẻ trung, thực chiến qua cụm động từ (Phrasal Verbs) và tình huống đời sống.'],
+  ['gv3', 'Phạm Minh Gia Anh', 'Ngữ pháp & Học thuật', 'images/gv-3.jpg', 'Cử nhân Sư phạm Tiếng Anh', '8.0', 'Hệ thống hóa cấu trúc ngữ pháp B1–B2 bằng sơ đồ trực quan, dễ hiểu, áp dụng viết và nói chuẩn xác.'],
+  ['gv4', 'Đồng Hữu Minh Tiến', 'Cambridge & Giao tiếp', 'images/gv-4.jpg', 'Chứng chỉ Giảng dạy Cambridge', '8.0', 'Phong cách giảng dạy trẻ trung, thực chiến qua cụm động từ (Phrasal Verbs) và tình huống đời sống.'],
+  ['gv5', 'Đặng Quốc Khánh', 'Từ vựng & Giao tiếp ứng dụng', 'images/gv-5.jpg', 'ThS. Phương pháp Giảng dạy TESOL', '8.0', 'Mở rộng vốn từ vựng & thành ngữ thực tế (Useful Idioms & Phrases), giúp học viên bắt chuyện tự tin và nói trôi chảy.'],
 ];
 
 function syncTeacherProfiles(d) {
-  if (!d || d.meta?.teacherPhotosV1) return false;
+  if (!d || d.meta?.teacherPhotosV3) return false;
   let changed = false;
   for (const [id, name, specialty, photo, degree, ielts, bio] of DEFAULT_TEACHER_PROFILES) {
     const t = d.teachers?.find((x) => x.id === id);
-    if (t && !t.photo) {
+    if (t && (!t.photo || t.photo === photo)) {
       Object.assign(t, { name, specialty, photo, degree, ielts, bio });
       const u = d.users?.find((x) => x.teacherId === id);
       if (u) u.name = name;
       changed = true;
     }
   }
-  if (d.meta) d.meta.teacherPhotosV1 = true;
+  if (d.meta) d.meta.teacherPhotosV3 = true;
   return changed;
 }
 
@@ -59,7 +60,7 @@ function loadDb() {
         if (readRaw() !== raw || !write(d)) {
           d.meta.rev = rev;
           if (prepared) delete d.meta.branchManagersPrepared;
-          if (syncedTeachers) delete d.meta.teacherPhotosV1;
+          if (syncedTeachers) delete d.meta.teacherPhotosV3;
         }
       }
       return { db: d, notice };

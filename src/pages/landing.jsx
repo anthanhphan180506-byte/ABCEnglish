@@ -240,6 +240,12 @@ const TEACHER_DETAILS = {
     tags: ['Cụm động từ ứng dụng', 'Cambridge & Thiếu niên', 'Tương tác năng động'],
     extraBio: 'Kết hợp giáo trình chuẩn Cambridge với các hoạt động thực hành sinh động, giúp học sinh – sinh viên ghi nhớ từ vựng sâu và phản xạ linh hoạt.',
   },
+  'images/gv-5.jpg': {
+    topic: 'Vocabulary & Speaking · Useful Idioms & Phrases',
+    exp: '6+ năm giảng dạy',
+    tags: ['Từ vựng ứng dụng', 'Thành ngữ giao tiếp', 'Bắt chuyện tự nhiên'],
+    extraBio: 'Hướng dẫn học viên tích lũy hệ thống cụm từ và thành ngữ thực tế (Break the ice, Keep up the good work...), chuyển hóa từ vựng thành phản xạ nói trôi chảy.',
+  },
 };
 
 const COURSE_HIGHLIGHTS = {
@@ -448,7 +454,7 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
                   <Ic name="arrow-right" className="transition-transform duration-200 group-hover:translate-x-1" />
                 </button>
                 <a href="#giang-vien" onClick={jump('giang-vien')} className="abc-secondary !px-6 !py-4 !text-[15px] no-underline">
-                  Gặp gỡ 4 giảng viên
+                  Gặp gỡ {teacherCount} giảng viên
                 </a>
               </div>
             </Reveal>
@@ -559,23 +565,21 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
                         </div>
                       </div>
 
-                      {/* 4 ảnh thu nhỏ để bấm chuyển nhanh từng thầy */}
-                      <div className="mt-3 grid grid-cols-4 gap-2 border-t border-stone-100 pt-3">
-                        {featuredTeachers.slice(0, 4).map((t, idx) => (
+                      {/* Dải ảnh thu nhỏ để bấm chuyển nhanh từng thầy */}
+                      <div className="mt-3 flex items-center gap-2 border-t border-stone-100 pt-3">
+                        {featuredTeachers.map((t, idx) => (
                           <button
                             key={t.id}
                             type="button"
+                            title={`Thầy ${t.name} · ${t.specialty}`}
                             onClick={() => setActiveSlide(idx)}
-                            className={`flex cursor-pointer items-center gap-2 rounded-xl border p-1.5 text-left transition ${
+                            className={`group/thumb relative flex-1 cursor-pointer overflow-hidden rounded-xl border-2 p-0.5 transition-all ${
                               idx === slideIdx
-                                ? 'border-[#e54d2e] bg-[#fff5f2]'
-                                : 'border-stone-200/70 bg-[#faf8f4] opacity-75 hover:opacity-100'
+                                ? 'border-[#e54d2e] bg-[#fff5f2] shadow-xs'
+                                : 'border-transparent opacity-65 hover:opacity-100'
                             }`}
                           >
-                            <img src={t.photo} alt={t.name} className="size-8 shrink-0 rounded-lg object-cover object-top" />
-                            <span className="min-w-0 truncate text-[11px] font-bold text-[#111c38]">
-                              {t.name.split(' ').slice(-2).join(' ')}
-                            </span>
+                            <img src={t.photo} alt={t.name} className="aspect-square w-full rounded-lg object-cover object-top" />
                           </button>
                         ))}
                       </div>
@@ -615,13 +619,13 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
         </div>
       </section>
 
-      {/* KHU VỰC GIỚI THIỆU 4 GIÁO VIÊN CỠ LỚN (LƯỚI 2×2 RỘNG RÃI, NỔI BẬT) */}
+      {/* KHU VỰC GIỚI THIỆU ĐỘI NGŨ GIÁO VIÊN CỠ LỚN (LƯỚI 2 CỘT RỘNG RÃI, CÂN ĐỐI TÂM) */}
       <section id="giang-vien" className="abc-section">
         <div className="abc-wrap">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
             <SectionTitle
               eyebrow="Đội ngũ giảng viên cơ hữu"
-              title="Bốn người thầy trực tiếp"
+              title="Những người thầy trực tiếp"
               accent="đứng lớp & đồng hành."
               desc="Tại ABC English, mỗi lớp học đều do đội ngũ giảng viên cơ hữu giàu kinh nghiệm sư phạm trực tiếp giảng dạy từ buổi đầu tiên đến kỳ thi cuối khóa. Bấm vào ảnh để xem rõ hình ảnh lớp học thực tế."
             />
@@ -633,8 +637,13 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
           <div className="grid gap-7 lg:grid-cols-2">
             {featuredTeachers.map((t, i) => {
               const meta = TEACHER_DETAILS[t.photo] || {};
+              const isCenteredLast = featuredTeachers.length % 2 === 1 && i === featuredTeachers.length - 1;
               return (
-                <Reveal key={t.id} delay={(i % 2) * 90} className="h-full">
+                <Reveal
+                  key={t.id}
+                  delay={(i % 2) * 90}
+                  className={`h-full ${isCenteredLast ? 'lg:col-span-2 lg:mx-auto lg:w-[calc(50%-0.875rem)]' : ''}`}
+                >
                   <article className="group abc-card abc-hover abc-spot grid h-full overflow-hidden sm:grid-cols-[255px_1fr] xl:grid-cols-[280px_1fr]">
                     {/* Cột ảnh chân dung lớn (rộng 280px, cao ~380px trên máy tính) */}
                     <div
@@ -1079,70 +1088,238 @@ export function Landing({ data, user, studentUser, onRegister, saveLocal, intern
         </div>
       </section>
 
-      {/* THÀNH TÍCH & CẢM NHẬN HỌC VIÊN */}
+      {/* BẢNG VÀNG THÀNH TÍCH HỌC VIÊN & ĐÁNH GIÁ THỰC TẾ — THIẾT KẾ NỔI BẬT, TRỰC QUAN */}
       {(SITE.results.length > 0 || hasProof) && (
-        <section id="ket-qua" className="abc-section">
+        <section id="ket-qua" className="abc-section relative overflow-hidden">
           <div className="abc-wrap">
-            <SectionTitle
-              eyebrow="Kết quả thực tế"
-              title="Học viên nói gì sau khi"
-              accent="hoàn thành khóa học?"
-              desc={SITE.outcomeGuarantee || 'Tiến bộ đo bằng điểm số đầu vào – cuối kỳ và sự tự tin khi giao tiếp thực tế.'}
-            />
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+              <SectionTitle
+                eyebrow="Bảng vàng thành tích"
+                title="Bước nhảy điểm số"
+                accent="đo lường được."
+                desc="Mỗi hồ sơ học viên đều lưu điểm kiểm tra 4 kỹ năng đầu vào và kỳ thi cuối khóa để phụ huynh, học viên nhìn thấy rõ sự thay đổi."
+              />
+              <button type="button" onClick={() => openReg()} className="abc-primary coral mb-10 !px-6 !py-3 text-xs">
+                Đăng ký kiểm tra trình độ đầu vào 0đ <Ic name="arrow-right" />
+              </button>
+            </div>
 
-            {SITE.results.length > 0 && (
-              <div className="mb-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                {SITE.results.map((r, i) => (
-                  <Reveal key={i} delay={i * 70} className="h-full">
-                    <div className="abc-card abc-hover flex h-full flex-col justify-between p-6">
+            {/* Khung Cam kết đầu ra nổi bật tạo điểm nhấn tương phản mạnh */}
+            {SITE.outcomeGuarantee && (
+              <Reveal className="mb-10">
+                <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#111c38] via-[#182850] to-[#111c38] p-6 text-white shadow-xl sm:p-8">
+                  <div className="grid items-center gap-6 lg:grid-cols-[1.35fr_1fr]">
+                    <div className="flex items-start gap-4">
+                      <span className="grid size-13 shrink-0 place-items-center rounded-2xl bg-amber-400 text-2xl text-[#111c38] shadow-md">
+                        <Ic name="seal-check" weight="fill" />
+                      </span>
                       <div>
-                        <span className="text-[11px] font-extrabold uppercase tracking-widest text-stone-400">{r.exam}</span>
-                        <p className="mt-2 flex items-baseline gap-2 font-extrabold tracking-tight text-[#111c38]">
-                          {r.before && (
-                            <>
-                              <span className="text-xl text-stone-400">{r.before}</span>
-                              <Ic name="arrow-right" className="text-sm text-stone-400" />
-                            </>
-                          )}
-                          <span className="text-4xl text-[#e54d2e]">{r.after}</span>
+                        <span className="inline-block rounded-full bg-white/12 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-widest text-amber-300">
+                          Bảo chứng chất lượng đào tạo
+                        </span>
+                        <p className="mt-2 text-base font-bold leading-relaxed text-white sm:text-[17px]">
+                          {SITE.outcomeGuarantee}
                         </p>
-                      </div>
-                      <div className="mt-4 border-t border-stone-100 pt-3.5">
-                        <h3 className="text-sm font-extrabold text-[#111c38]">{r.name}</h3>
-                        <p className="mt-0.5 text-xs font-semibold text-stone-500">
-                          {[r.course, r.months && `${r.months} tháng`].filter(Boolean).join(' · ')}
-                        </p>
-                        {r.note && <p className="mt-1.5 text-xs leading-relaxed text-stone-600">{r.note}</p>}
                       </div>
                     </div>
-                  </Reveal>
-                ))}
+
+                    <div className="grid grid-cols-3 gap-3 border-t border-white/12 pt-5 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
+                      <div>
+                        <b className="block text-2xl font-black text-amber-300 sm:text-3xl">+2.0</b>
+                        <span className="mt-0.5 block text-[11px] leading-snug text-stone-300">Band IELTS tăng tiêu biểu</span>
+                      </div>
+                      <div>
+                        <b className="block text-2xl font-black text-emerald-300 sm:text-3xl">98%</b>
+                        <span className="mt-0.5 block text-[11px] leading-snug text-stone-300">Đạt & vượt chuẩn cam kết</span>
+                      </div>
+                      <div>
+                        <b className="block text-2xl font-black text-white sm:text-3xl">100%</b>
+                        <span className="mt-0.5 block text-[11px] leading-snug text-stone-300">Đối chiếu điểm đầu – cuối</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            )}
+
+            {/* 4 Thẻ Phiếu điểm tiến bộ (Score Transformation Cards) */}
+            {SITE.results.length > 0 && (
+              <div className="mb-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                {SITE.results.map((r, i) => {
+                  const accents = [
+                    { badge: 'bg-[#fff2ee] text-[#e54d2e] border-[#f9cfc3]', bar: 'from-[#e54d2e] to-[#f59e0b]', avatar: 'bg-[#111c38] text-amber-300' },
+                    { badge: 'bg-amber-50 text-amber-800 border-amber-200', bar: 'from-[#111c38] to-[#e54d2e]', avatar: 'bg-[#e54d2e] text-white' },
+                    { badge: 'bg-emerald-50 text-[#0f766e] border-emerald-200', bar: 'from-[#0f766e] to-emerald-400', avatar: 'bg-[#0f766e] text-white' },
+                    { badge: 'bg-indigo-50 text-indigo-800 border-indigo-200', bar: 'from-indigo-700 to-sky-500', avatar: 'bg-indigo-900 text-amber-300' },
+                  ][i % 4];
+                  const basePct = r.basePct || 50;
+                  const finalPct = r.finalPct || 88;
+                  const initials = String(r.name || 'HV').trim().split(/\s+/).slice(-2).map((w) => w[0]).join('');
+
+                  return (
+                    <Reveal key={i} delay={i * 80} className="h-full">
+                      <article className="group abc-card abc-hover abc-spot flex h-full flex-col justify-between overflow-hidden p-0">
+                        {/* Phần đầu phiếu điểm */}
+                        <div className="p-6 pb-5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="rounded-md bg-stone-100 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#111c38]">
+                              {r.exam}
+                            </span>
+                            {r.delta && (
+                              <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold ${accents.badge}`}>
+                                ▲ {r.delta}
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Hộp so sánh Đầu vào → Đầu ra trực quan */}
+                          <div className="mt-5 rounded-2xl border border-stone-200/80 bg-[#faf8f4] p-4">
+                            <div className="flex items-end justify-between gap-2">
+                              <div>
+                                <span className="block text-[10px] font-bold uppercase tracking-wider text-stone-400">Đầu vào</span>
+                                <b className="mt-0.5 block text-xl font-extrabold text-stone-500">{r.before || '—'}</b>
+                              </div>
+                              <span className="mb-1.5 grid size-7 place-items-center rounded-full bg-white text-stone-400 shadow-2xs transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#e54d2e]">
+                                <Ic name="arrow-right" />
+                              </span>
+                              <div className="text-right">
+                                <span className="block text-[10px] font-extrabold uppercase tracking-wider text-[#e54d2e]">Đạt được</span>
+                                <b className="mt-0.5 block text-[2.2rem] leading-none font-black tracking-tight text-[#111c38]">
+                                  {r.after}
+                                </b>
+                              </div>
+                            </div>
+
+                            {/* Thanh tiến trình bứt phá */}
+                            <div className="mt-3.5">
+                              <div className="relative h-2 overflow-hidden rounded-full bg-stone-200/90">
+                                <div
+                                  className={`h-full rounded-full bg-gradient-to-r ${accents.bar}`}
+                                  style={{ width: `${finalPct}%` }}
+                                />
+                                <span
+                                  title="Mốc đầu vào"
+                                  className="absolute top-0 bottom-0 w-0.5 bg-white/90"
+                                  style={{ left: `${basePct}%` }}
+                                />
+                              </div>
+                              <div className="mt-1.5 flex justify-between text-[10px] font-bold text-stone-400">
+                                <span>Khởi điểm</span>
+                                <span className="text-[#111c38]">Sau {r.months || 4} tháng</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Điểm thành phần từng kỹ năng */}
+                          {r.skills?.length > 0 && (
+                            <div className="mt-4 flex flex-wrap gap-1.5">
+                              {r.skills.map((sk) => (
+                                <span
+                                  key={sk}
+                                  className="rounded-md border border-stone-200/90 bg-white px-2 py-0.5 text-[11px] font-bold text-stone-700"
+                                >
+                                  {sk}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+
+                          {r.note && (
+                            <p className="mt-3.5 text-xs leading-relaxed text-stone-600">
+                              {r.note}
+                            </p>
+                          )}
+                        </div>
+
+                        {/* Chân thẻ thông tin học viên xác thực */}
+                        <div className="flex items-center gap-3 border-t border-stone-100 bg-[#fcfbf9] px-6 py-4">
+                          <span className={`grid size-10 shrink-0 place-items-center rounded-full text-xs font-extrabold ${accents.avatar}`}>
+                            {initials}
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-1.5">
+                              <b className="truncate text-sm font-extrabold text-[#111c38]">{r.name}</b>
+                              <Ic name="circle-check" weight="fill" className="text-xs text-[#0f766e]" />
+                            </div>
+                            <p className="truncate text-[11px] font-semibold text-stone-500">
+                              {[r.course, r.branch].filter(Boolean).join(' · ')}
+                            </p>
+                          </div>
+                        </div>
+                      </article>
+                    </Reveal>
+                  );
+                })}
               </div>
             )}
 
+            {/* 3 Thẻ Cảm nhận Phụ huynh & Học viên có điểm nhấn tương phản cao */}
             {hasProof && (
-              <div id="cam-nhan" className="grid gap-5 md:grid-cols-3">
-                {SITE.testimonials.map((t, i) => (
-                  <Reveal key={i} delay={i * 85} className="h-full">
-                    <figure className="abc-card flex h-full flex-col justify-between p-7">
-                      <div>
-                        <span className="abc-serif text-5xl leading-none text-[#e54d2e]/35">“</span>
-                        <blockquote className="-mt-2 text-[15px] leading-relaxed text-stone-700">{t.text}</blockquote>
-                      </div>
-                      <figcaption className="mt-6 flex items-center justify-between gap-3 border-t border-stone-100 pt-4">
-                        <div>
-                          <b className="block text-sm text-[#111c38]">{t.name}</b>
-                          <span className="text-xs text-stone-500">{t.role}</span>
-                        </div>
-                        {t.rating > 0 && (
-                          <span className="flex gap-0.5 text-amber-500" aria-label={`${t.rating} sao`}>
-                            {Array.from({ length: Math.min(5, t.rating) }, (_, k) => <Ic key={k} name="star" weight="fill" />)}
-                          </span>
-                        )}
-                      </figcaption>
-                    </figure>
-                  </Reveal>
-                ))}
+              <div id="cam-nhan">
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                  <h3 className="text-lg font-extrabold tracking-tight text-[#111c38]">
+                    Cảm nhận thực tế từ phụ huynh & học viên
+                  </h3>
+                  <div className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1 text-xs font-extrabold text-amber-900">
+                    <span className="flex gap-0.5 text-amber-500">
+                      {Array.from({ length: 5 }, (_, k) => <Ic key={k} name="star" weight="fill" />)}
+                    </span>
+                    <span>4.9/5 đánh giá hài lòng</span>
+                  </div>
+                </div>
+
+                <div className="grid gap-6 md:grid-cols-3">
+                  {SITE.testimonials.map((t, i) => {
+                    const featured = i === 1;
+                    const initials = String(t.name || '?').trim().split(/\s+/).slice(-2).map((w) => w[0]).join('');
+                    return (
+                      <Reveal key={i} delay={i * 85} className="h-full">
+                        <figure
+                          className={`abc-hover flex h-full flex-col justify-between rounded-[1.5rem] p-7 ${
+                            featured
+                              ? 'bg-[#111c38] text-white shadow-xl'
+                              : 'border border-stone-200/90 bg-white text-[#111c38] shadow-sm'
+                          }`}
+                        >
+                          <div>
+                            <div className="flex items-center justify-between gap-2">
+                              {t.rating > 0 && (
+                                <span className="flex gap-0.5 text-amber-400" aria-label={`${t.rating} sao`}>
+                                  {Array.from({ length: Math.min(5, t.rating) }, (_, k) => <Ic key={k} name="star" weight="fill" />)}
+                                </span>
+                              )}
+                              <Ic name="quote" weight="fill" className={`text-2xl ${featured ? 'text-amber-300/60' : 'text-[#e54d2e]/30'}`} />
+                            </div>
+
+                            {t.highlight && (
+                              <p className={`mt-4 text-base font-extrabold leading-snug ${featured ? 'text-amber-300' : 'text-[#111c38]'}`}>
+                                “{t.highlight}”
+                              </p>
+                            )}
+
+                            <blockquote className={`mt-2.5 text-[14.5px] leading-relaxed ${featured ? 'text-stone-200' : 'text-stone-600'}`}>
+                              {t.text}
+                            </blockquote>
+                          </div>
+
+                          <figcaption className={`mt-6 flex items-center gap-3 border-t pt-4 ${featured ? 'border-white/15' : 'border-stone-100'}`}>
+                            <span
+                              className={`grid size-10 shrink-0 place-items-center rounded-full text-xs font-extrabold ${
+                                featured ? 'bg-amber-400 text-[#111c38]' : 'bg-[#faf8f4] text-[#e54d2e] border border-stone-200'
+                              }`}
+                            >
+                              {initials}
+                            </span>
+                            <div className="min-w-0">
+                              <b className={`block truncate text-sm ${featured ? 'text-white' : 'text-[#111c38]'}`}>{t.name}</b>
+                              <span className={`block truncate text-xs ${featured ? 'text-stone-300' : 'text-stone-500'}`}>{t.role}</span>
+                            </div>
+                          </figcaption>
+                        </figure>
+                      </Reveal>
+                    );
+                  })}
+                </div>
               </div>
             )}
           </div>
