@@ -65,18 +65,40 @@ function Shell({ page = 'dashboard', arg }) {
     <div className="min-h-screen md:grid md:grid-cols-[260px_1fr] relative">
       <AmbientAura />
       <ScrollProgress />
-      <div className="no-print sticky top-0 z-40 flex items-center justify-between border-b border-[#e2eaf6] bg-white px-4 py-3 text-[#132347] md:hidden">
+      <div className="no-print sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-[#e2eaf6] bg-white px-4 py-3 text-[#132347] md:hidden">
         <a href="#/app/dashboard" className="flex items-center gap-2.5 font-extrabold no-underline"><span className="abc-logo !size-9 !text-base">A</span>ABC English</a>
-        <button type="button" aria-label="Mở menu" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)} className="grid size-9 cursor-pointer place-items-center rounded-lg border border-[#dce4f2] bg-[#f5f8ff] text-lg text-[#132347] hover:bg-[#e8f0ff]"><Icon name={navOpen ? 'xmark' : 'bars'} /></button>
+        <div className="flex items-center gap-2">
+          <a
+            href="#/"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#c6d7fb] bg-[#eef4ff] px-2.5 py-1.5 text-xs font-extrabold text-[#132347] no-underline hover:bg-[#132347] hover:text-white"
+          >
+            <Icon name="arrow-left" /> Trang giới thiệu
+          </a>
+          <button type="button" aria-label="Mở menu" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)} className="grid size-9 cursor-pointer place-items-center rounded-lg border border-[#dce4f2] bg-[#f5f8ff] text-lg text-[#132347] hover:bg-[#e8f0ff]"><Icon name={navOpen ? 'xmark' : 'bars'} /></button>
+        </div>
       </div>
       <aside className={`no-print ${navOpen ? 'flex' : 'hidden'} flex-wrap gap-1 border-r border-[#e2eaf6] bg-white p-4 text-[#4e5f80] md:sticky md:top-0 md:!block md:h-screen md:overflow-auto md:px-4 md:py-5`}>
-        <a href="#/app/dashboard" className="flex w-full items-center gap-3 px-2 pb-5 text-[#132347] no-underline">
+        <a href="#/app/dashboard" className="flex w-full items-center gap-3 px-2 pb-3.5 text-[#132347] no-underline">
           <span className="abc-logo shrink-0">A</span>
           <span className="leading-tight">
             <b className="font-display block text-[17px] font-extrabold tracking-tight text-[#132347]">ABC English</b>
             <small className="text-[11px] font-semibold tracking-wide text-[#6b7c9c] uppercase">{branch?.name || 'Quản lý đào tạo'}</small>
           </span>
         </a>
+
+        {/* Nút Về trang giới thiệu đặt ngay đầu thanh bên — luôn nhìn thấy mà không cần cuộn */}
+        <div className="mb-3 w-full px-1">
+          <a
+            href="#/"
+            className="flex w-full items-center justify-between rounded-xl border border-[#c5d7fb] bg-[#eef4ff] px-3.5 py-2.5 text-xs font-extrabold text-[#132347] no-underline transition hover:border-[#132347] hover:bg-[#132347] hover:text-white"
+          >
+            <span className="flex items-center gap-2">
+              <Icon name="globe" weight="fill" className="text-sm text-[#2b4cb0] group-hover:text-white" />
+              <span>Về trang giới thiệu</span>
+            </span>
+            <Icon name="arrow-left" />
+          </a>
+        </div>
         <nav className="space-y-1 w-full" aria-label="Menu chính">
           {[["Tổng quan",["dashboard"]],["Tuyển sinh",["leads","students","enrollments","remind"]],["Đào tạo",["classes","timetable","attendance","scores","timekeeping","requests"]],["Tài chính",["payments","finance","reports"]],["Hệ thống",["staff","master","audit"]]].filter(([,keys])=>keys.some(k=>menu.includes(k))).map(([label,keys])=><div key={label} className="mb-3"><p className="px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-widest text-[#8d9cb8]">{label}</p>{keys.filter(k=>menu.includes(k)).map((k) => (
             <a
@@ -106,8 +128,8 @@ function Shell({ page = 'dashboard', arg }) {
             </div>
           </div>
           <div className="mt-3 space-y-1">
-            <a href="#/home" className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#4e5f80] hover:bg-[#f2f6ff] hover:text-[#132347]">
-              <Icon name="globe" className="w-4 text-center text-[#7c8ba8]" /> Trang chủ tuyển sinh
+            <a href="#/" className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-xs font-bold text-[#132347] hover:bg-[#f2f6ff]">
+              <Icon name="globe" className="w-4 text-center text-[#3e63c9]" /> Về trang giới thiệu
             </a>
             <a href="#/student" className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#4e5f80] hover:bg-[#f2f6ff] hover:text-[#132347]">
               <Icon name="user-graduate" className="w-4 text-center text-[#7c8ba8]" /> Cổng học viên
@@ -139,9 +161,45 @@ function Shell({ page = 'dashboard', arg }) {
           </div>
         </div>
       </aside>
-      <main className="work-bg min-w-0 bg-paper px-4 py-6 md:px-8 md:py-8 lg:px-12 md:pb-24">
+      <main className="work-bg min-w-0 bg-paper px-4 py-6 md:px-8 md:py-7 lg:px-12 md:pb-24">
         <div key={`${page}/${arg}`} className="page-in mx-auto max-w-[1440px]">
-          {branchId && <p className="no-print mb-4 text-sm font-semibold text-slate-600">Cơ sở phụ trách · {branch?.name || 'Chưa có cơ sở hợp lệ'}</p>}
+          {/* Thanh tiện ích nhanh đầu trang Quản lý: hiển thị vai trò & nút quay về Trang giới thiệu ngay tầm mắt */}
+          <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#dce6f7] bg-white px-4 py-2.5 shadow-2xs">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#4e5f80]">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#eef4ff] px-2.5 py-1 font-extrabold text-[#132347]">
+                <Icon name="users-gear" weight="fill" className="text-[#3e63c9]" />
+                <span>{user.name}</span>
+              </span>
+              <span>·</span>
+              <span>{branchId ? `Quản lý cơ sở (${branch?.name || 'Chưa gán'})` : ROLE[user.role]}</span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href="#/"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#132347]/20 bg-[#f4f7fe] px-3 py-1.5 text-xs font-extrabold text-[#132347] no-underline transition hover:border-[#132347] hover:bg-[#132347] hover:text-white"
+              >
+                <Icon name="arrow-left" />
+                <span>Về trang giới thiệu</span>
+              </a>
+              <a
+                href="#/student"
+                className="hidden items-center gap-1.5 rounded-lg border border-[#dce4f2] bg-white px-3 py-1.5 text-xs font-bold text-[#4e5f80] no-underline transition hover:border-[#132347] hover:text-[#132347] sm:inline-flex"
+              >
+                <Icon name="user-graduate" />
+                <span>Cổng Học Viên</span>
+              </a>
+              <a
+                href="#/login"
+                onClick={() => setUser(null)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 no-underline transition hover:bg-rose-600 hover:text-white"
+              >
+                <Icon name="arrow-right-from-bracket" />
+                <span>Đăng xuất</span>
+              </a>
+            </div>
+          </div>
+
           {R.readOnly(user) && <p className="no-print mb-4 flex items-center gap-2 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-sm font-semibold text-sky-800"><Icon name="eye" /> Chế độ chỉ xem: bạn xem được mọi số liệu nhưng không thay đổi được dữ liệu.</p>}
           <Page id={arg} />
         </div>
@@ -157,7 +215,7 @@ function Router() {
   useEffect(() => { window.scrollTo(0, 0); }, [a]);
   if (a === 'student') return <StudentPortal subTab={b} />;
   if (!user) return a === 'login' || a === 'app' ? <Login quickCredential={quickCredential} /> : <Home />;
-  if (a === 'home') return <Home />;
+  if (!a || a === 'home') return <Home />;
   if (a === 'login') return <Login quickCredential={quickCredential} />;
   if (a === 'app') return <Shell page={b || undefined} arg={c} />;
   return <Shell />;

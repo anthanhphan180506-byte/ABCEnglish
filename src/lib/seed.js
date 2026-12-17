@@ -102,7 +102,7 @@ const Seed = {
     // Lớp đợt sau dùng phòng/giáo viên khác lớp đợt này: lớp đợt này có thể kéo dài sang quý kế tiếp tùy ngày hiện tại
     const c4 = Seed.klass(db, { course: 'co2', branch: 'br1', term: t1.id, sched: sched([2, 4], '18:00', '19:30', 'br1r3', 'gv3', U.monday(t1.start) < t1.start ? t1.start : U.monday(t1.start)) });
     ['hv18', 'hv19'].forEach((id) => R.enroll(db, S, id, c4.id));
-    Seed.klass(db, { course: 'co4', branch: 'br3', term: t1.id, sched: sched([2, 4], '19:00', '20:30', 'br3r1', 'gv6', t1.start) });
+    Seed.klass(db, { course: 'co4', branch: 'br3', term: t1.id, sched: sched([2, 4], '19:00', '20:30', 'br3r1', 'gv5', t1.start) });
     Seed.klass(db, { course: 'co1', branch: 'br4', term: t1.id });
 
     // 5) Yêu cầu chờ duyệt (bỏ qua nếu ngày hiện tại khiến yêu cầu không còn hợp lệ)

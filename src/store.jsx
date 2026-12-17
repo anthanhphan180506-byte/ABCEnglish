@@ -27,7 +27,7 @@ const DEFAULT_TEACHER_PROFILES = [
 ];
 
 function syncTeacherProfiles(d) {
-  if (!d || d.meta?.teacherPhotosV4) return false;
+  if (!d || d.meta?.teacherPhotosV5) return false;
   let changed = false;
   for (const [id, name, specialty, photo, degree, ielts, bio] of DEFAULT_TEACHER_PROFILES) {
     const t = d.teachers?.find((x) => x.id === id);
@@ -38,7 +38,20 @@ function syncTeacherProfiles(d) {
       changed = true;
     }
   }
-  if (d.meta) d.meta.teacherPhotosV4 = true;
+  const hasGv5 = d.teachers?.some((x) => x.id === 'gv5' && x.photo);
+  const gv5Busy = d.classes?.some((c) => c.teacherId === 'gv5' && c.status !== 'Đã hủy');
+  if (hasGv5 && !gv5Busy) {
+    for (const c of d.classes || []) {
+      if (c.teacherId === 'gv6' && c.status === 'Mở đăng ký') {
+        c.teacherId = 'gv5';
+        for (const s of d.sessions || []) {
+          if (s.classId === c.id && s.teacherId === 'gv6') s.teacherId = 'gv5';
+        }
+        changed = true;
+      }
+    }
+  }
+  if (d.meta) d.meta.teacherPhotosV5 = true;
   return changed;
 }
 
@@ -60,7 +73,7 @@ function loadDb() {
         if (readRaw() !== raw || !write(d)) {
           d.meta.rev = rev;
           if (prepared) delete d.meta.branchManagersPrepared;
-          if (syncedTeachers) delete d.meta.teacherPhotosV4;
+          if (syncedTeachers) delete d.meta.teacherPhotosV5;
         }
       }
       return { db: d, notice };
